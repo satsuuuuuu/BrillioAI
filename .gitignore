@@ -6,3 +6,6 @@ storage/uploads/*
 *.db
 
 .env
+
+# Local research data - do not commit
+storage/knowledge_base/data_processing/sample_data/
