@@ -80,7 +80,7 @@ not a separate application or product.
   - [x] TG-04.1 Canonical destination data contracts
   - [x] TG-04.2 Template workbook inspection
   - [x] TG-04.3 Worksheet and section identification
-  - [ ] TG-04.4 Question and variable identification
+  - [x] TG-04.4 Question and variable identification
   - [ ] TG-04.5 Panel and product header extraction
   - [ ] TG-04.6 Metric and response label extraction
   - [ ] TG-04.7 Destination cell identification
