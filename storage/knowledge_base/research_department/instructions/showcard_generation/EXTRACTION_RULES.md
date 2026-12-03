@@ -1,0 +1,9 @@
+# Extraction rules
+- Read all sections and tables in original document order. Preserve decimal and subquestion identifiers (e.g. Q14.1); do not renumber. Resolve automatic numbering if present.
+- Detect SHOWCARD, SHOW CARD, SHOWCARD (+), SHOWCARD (-), and other explicit card-display directions. Associate each marker with its question, not an adjacent unrelated table.
+- Main evaluation and preference questions are the default scope; explicitly marked screener/factual showcards go in a separate package if requested. Not all closed-ended questions require cards.
+- Exclude deleted questions, hidden variables, administrative and observation fields, programmer-only items, and open-ended items without displayable choices. Exclude rows explicitly marked NOT IN SHOWCARD, DO NOT SHOW, interviewer only or hidden. Distinguish DO NOT READ OUT from DO NOT SHOW; if display eligibility is unclear, flag for review.
+- Read vertical and horizontal response tables, merged cells, and tables continued across pages. Preserve complete English text, existing translation, and code together. Keep punctuation, spelling and wording; only normalize layout-related whitespace. Do not translate or correct source wording without explicit permission. For intentionally monolingual rows, retain a null translation; flag genuinely missing required translations.
+- Extract question ID, attribute, source page/table/paragraph, display conditions, response rows, scale type, placeholders and applicable orientation. Do not display question wording or routing/programmer notes unless the reference or current project specifically requires it.
+- Identify placeholders (e.g. BUMO, first/second product code, prior answer). Resolve from current project evidence. Do not infer arbitrary respondent-specific values; unresolved required values become QA issues.
+- A product identifier in a label is not the answer code. Never change code-to-label associations.

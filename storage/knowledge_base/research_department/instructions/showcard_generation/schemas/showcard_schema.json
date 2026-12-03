@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brillio:showcards:1",
+  "title": "Showcard package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "source_questionnaire",
+    "scope",
+    "orientation",
+    "cards",
+    "excluded",
+    "issues"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "number",
+        "round",
+        "language"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "round": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "source_questionnaire": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "orientation": {
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "PROJECT_SPECIFIC"
+      ]
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "showcard_id",
+          "question_ids",
+          "scale_type",
+          "orientation",
+          "language",
+          "variant",
+          "source_locations",
+          "display_conditions",
+          "responses"
+        ],
+        "properties": {
+          "showcard_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "scale_type": {
+            "enum": [
+              "HEDONICS",
+              "JAR",
+              "OTHER_RATING",
+              "BUMO",
+              "PRODUCT_PREFERENCE",
+              "OTHER"
+            ]
+          },
+          "orientation": {
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE",
+              "PROJECT_SPECIFIC"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "values"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "BUMO",
+                      "PRODUCT_SEQUENCE",
+                      "OTHER"
+                    ]
+                  },
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              }
+            ]
+          },
+          "source_locations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "display_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "english",
+                "translation"
+              ],
+              "properties": {
+                "code": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "english": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "translation": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "excluded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "question_id",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

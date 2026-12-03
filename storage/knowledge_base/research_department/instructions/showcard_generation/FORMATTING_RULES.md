@@ -1,0 +1,8 @@
+# Formatting rules
+- A4 portrait; white page and black text. One card per page; consistent narrow margins. No decorative graphics or unnecessary table column headings.
+- Cover: Showcards Positive or Showcards Negative; language; PROJECT; current project name and round if applicable. Use centered large text for language/project. Do not copy old project metadata.
+- Header: upper-left, bold 10–11 pt. Formats: `Q1 SHOWCARD (+)`, `Q1, Q2, Q6 SHOWCARD (+)`, `Q40 SHOWCARD (+) – [BRAND] BUMO`, `P1 SHOWCARD (+) – CODE [CODE] FIRST PRODUCT TRIED`. Example IDs are illustrative only. For repeated first-product codes with different second codes, retain unique internal IDs and verify the full sequence in the QA report.
+- Table: two columns, approximately 80–85% label and 15–20% response code. Thin black grid lines, white cells. English regular, existing translation directly below in bold italic. Use Calibri or a comparable readable font; response text about 20–28 pt adjusted for fit, centered codes horizontally/vertically. Left-align text; vertically center rows. No filler labels or forced translation for monolingual responses.
+- Position table below header with ample whitespace; size rows to content and page. Never split a response across pages. Adjust row spacing and font size conservatively; if content cannot fit readably on one page, flag for layout review instead of clipping or silently dropping content.
+- Template placeholders are illustrative, not output. Replace metadata, header, rows and codes; add or remove rows for actual options. Clone card page for each unique card.
+- Export editable DOCX and printable PDF. Inspect rendered pages for clipping, blank pages, overlap and readability.

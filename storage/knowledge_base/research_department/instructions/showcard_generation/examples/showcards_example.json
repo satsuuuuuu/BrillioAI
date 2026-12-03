@@ -1,0 +1,46 @@
+{
+  "project": {
+    "name": "DEMONSTRATION",
+    "number": null,
+    "round": null,
+    "language": "Tagalog"
+  },
+  "source_questionnaire": "illustrative example only; not a production questionnaire",
+  "scope": "main evaluation",
+  "orientation": "POSITIVE",
+  "cards": [
+    {
+      "showcard_id": "SC_001",
+      "question_ids": [
+        "Q_EXAMPLE"
+      ],
+      "scale_type": "HEDONICS",
+      "orientation": "POSITIVE",
+      "language": "Tagalog",
+      "variant": null,
+      "source_locations": [
+        "illustrative three-choice scale; not NERO data"
+      ],
+      "display_conditions": [],
+      "responses": [
+        {
+          "code": 1,
+          "english": "Dislike",
+          "translation": "Hindi gusto"
+        },
+        {
+          "code": 2,
+          "english": "Neither like nor dislike",
+          "translation": "Hindi masabi kung gusto o hindi"
+        },
+        {
+          "code": 3,
+          "english": "Like",
+          "translation": "Gusto"
+        }
+      ]
+    }
+  ],
+  "excluded": [],
+  "issues": []
+}
