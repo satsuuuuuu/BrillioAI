@@ -54,7 +54,7 @@ not a separate application or product.
     - [x] Numerical source analysis
     - [ ] Approve missing category and significance destination handling
   - [x] TG-01.8 Conditional bases and significance
-  - [ ] TG-01.9 Generalized specification
+  - [x] TG-01.9 Generalized specification
   - [ ] TG-01.10 Reference acceptance
 - [ ] TG-02 Processing instructions
 - [ ] TG-03 Panel table parser
