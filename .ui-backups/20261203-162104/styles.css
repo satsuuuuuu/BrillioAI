@@ -1,0 +1,2550 @@
+:root {
+  --sidebar-width: 245px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #ffffff;
+}
+
+/* Left Charcoal Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: #232323;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 20px 22px;
+}
+
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sidebar h1 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.sidebar-subtitle {
+  margin: 6px 0 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #b5bcc4;
+}
+
+.dev-toggle-btn {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #404040;
+  color: #9ca3af;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.dev-toggle-btn:hover {
+  color: #ffffff;
+  border-color: #6b7280;
+}
+
+.sidebar-spacer {
+  flex: 1;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sync-kb-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sync-kb-btn:hover {
+  color: #6ee7b7;
+}
+
+.sidebar-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+}
+
+.sidebar-links a {
+  color: #d1d5db;
+  text-decoration: underline;
+}
+
+.sidebar-links a:hover {
+  color: #ffffff;
+}
+
+/* Developer Panel */
+@keyframes devPanelFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes devPanelFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.dev-panel {
+  display: none;
+  opacity: 0;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(110, 231, 183, 0.25);
+  color: #e5e7eb;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  flex-direction: column;
+  gap: 5px;
+  transition: opacity 0.18s ease;
+}
+
+.dev-panel__title {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6ee7b7;
+  margin-bottom: 1px;
+}
+
+.dev-panel label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #f3f4f6;
+  font-size: 0.68rem;
+}
+
+.dev-panel input[type="checkbox"] {
+  width: 11px;
+  height: 11px;
+  margin: 0;
+  accent-color: #6ee7b7;
+}
+
+#devPanel.is-open {
+  display: flex;
+  opacity: 1;
+  animation: devPanelFadeIn 0.18s ease forwards;
+}
+
+#devPanel.is-closing {
+  display: flex;
+  opacity: 0;
+  animation: devPanelFadeOut 0.18s ease forwards;
+}
+
+/* Main Workspace */
+.workspace {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  padding: 24px 28px 20px;
+}
+
+.workspace-inner {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.output-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.stream-area {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 190px;
+}
+
+.stream-area.is-welcome {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 320px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.stream-area.is-welcome #conversationHistory:empty {
+  display: none;
+}
+
+.stream-area.is-welcome #answerContainer {
+  align-items: center;
+  text-align: center;
+  max-width: 540px;
+  margin: auto 0;
+}
+
+.stream-area.is-welcome .ai-label {
+  justify-content: center;
+}
+
+.stream-area.is-welcome #answerBox {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.stream-area.is-welcome .answer-actions {
+  justify-content: center;
+}
+
+#conversationHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* User Prompt Pill */
+.user-prompt-preview,
+.history-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.user-time-tag,
+.user-tag {
+  font-size: 0.65rem;
+  color: #6b7280;
+  padding-right: 12px;
+}
+
+.chat-bubble--user,
+.user-bubble {
+  align-self: flex-end;
+  width: min(360px, 85%);
+  background: #357a5c;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.user-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.sent-file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #6ee7b7;
+  color: #064e3b;
+}
+
+/* Thinking & Assistant Response */
+.thinking-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #84a59d;
+  font-size: 0.75rem;
+}
+
+.thinking-label {
+  font-size: 0.68rem;
+  color: #9ca3af;
+}
+
+#thinkingBox {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: #7ea398;
+}
+
+.answer-container,
+.ai-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ai-label,
+.ai-head {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-bubble {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.48;
+}
+
+.chat-bubble--assistant,
+.history-ai-answer {
+  background: transparent;
+  color: #1f5c47;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  border-radius: 0;
+}
+
+.history-ai-pending {
+  opacity: 0.75;
+  font-style: italic;
+}
+
+.answer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.copy-pill {
+  background: #6ee7b7;
+  color: #064e3b;
+  border: none;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-pill:hover {
+  background: #34d399;
+}
+
+/* File Preview Card */
+.preview-card {
+  width: 100%;
+  border: 1px solid #262626;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.preview-card__head {
+  background: #275943;
+  color: #ffffff;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.preview-card__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview-card__tools a,
+.preview-card__tools button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.preview-card__body {
+  min-height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #4b5563;
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+/* Json Disclosure */
+.raw-json-details {
+  font-size: 0.72rem;
+  color: #374151;
+}
+
+.raw-json-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#rawJson {
+  margin: 6px 0 0;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+/* Companion GIF position */
+.companion-floating {
+  display: flex;
+  align-items: flex-end;
+  padding-left: 28px;
+  margin-top: -12px;
+}
+
+#companionGif {
+  width: 112px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Review Output Bar */
+.review-bar {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #275943;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-bar__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-bar__label {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.review-approve-btn {
+  background: #a7f3d0;
+  color: #064e3b;
+  border: none;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-flag-btn {
+  background: transparent;
+  color: #ef4444;
+  border: none;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-comment-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-size: 0.72rem;
+  padding: 3px 2px;
+  outline: none;
+}
+
+.review-comment-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* Bottom 3-Card Deck */
+#inputPanel.bottom-deck,
+.bottom-deck {
+  position: fixed;
+  left: var(--sidebar-width);
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr) 205px;
+  gap: 14px;
+  align-items: flex-end;
+  padding: 0 28px 16px;
+  background: linear-gradient(to top, #ffffff 78%, rgba(255, 255, 255, 0));
+}
+
+.deck-card {
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.deck-card:not(.deck-card--composer) {
+  position: relative;
+  align-self: flex-end;
+  height: auto;
+}
+
+.deck-card--sheet,
+.deck-card--tasks {
+  background: #275943;
+  color: #ffffff;
+  gap: 12px;
+}
+
+.deck-card__title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ecfdf5;
+}
+
+.underline-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 0.74rem;
+  padding: 4px 0;
+  outline: none;
+  margin-top: auto;
+}
+
+.underline-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.workspace-select {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.22);
+  color: #ecfdf5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 0.7rem;
+}
+
+/* Center Charcoal Composer */
+.deck-card--composer {
+  align-self: flex-end;
+  background: #1b1b1b;
+  color: #ffffff;
+  justify-content: flex-end;
+  gap: 10px;
+  height: auto;
+  min-height: 0;
+}
+
+.staged-tiles {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 8px 0;
+  padding: 2px 2px 6px 2px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.staged-tiles:empty {
+  display: none;
+}
+
+.staged-tiles .file-chip,
+.staged-tiles li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 112px;
+  min-width: 112px;
+  max-width: 112px;
+  height: 94px;
+  padding: 22px 8px 8px 8px;
+  border-radius: 12px;
+  background: #6cf5c8;
+  color: #091712;
+  overflow: hidden;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.staged-tiles .file-chip[data-ext="xlsx"],
+.staged-tiles .file-chip[data-ext="xls"],
+.staged-tiles .file-chip[data-ext="csv"] {
+  background: #52e59a;
+  color: #071b11;
+}
+
+.staged-tiles .file-chip[data-ext="docx"],
+.staged-tiles .file-chip[data-ext="doc"] {
+  background: #68b5ff;
+  color: #081524;
+}
+
+.staged-tiles .file-chip[data-ext="pdf"] {
+  background: #ff7b7b;
+  color: #240909;
+}
+
+.staged-tiles .file-chip[data-ext="png"],
+.staged-tiles .file-chip[data-ext="jpg"],
+.staged-tiles .file-chip[data-ext="jpeg"],
+.staged-tiles .file-chip[data-ext="webp"],
+.staged-tiles .file-chip[data-ext="gif"] {
+  background: #ffd166;
+  color: #211803;
+}
+
+.staged-tiles .file-chip-thumb,
+.staged-tiles img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: auto;
+}
+
+.staged-tiles svg {
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  flex-shrink: 0;
+  color: currentColor;
+}
+
+.staged-tiles span,
+.staged-tiles .file-chip-name {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.staged-tiles button,
+.staged-tiles .remove-file-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #c92a2a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.composer-prompt-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  flex: 0 0 36px;
+  overflow: hidden;
+  transition: height 0.18s ease, min-height 0.18s ease, max-height 0.18s ease;
+}
+
+.composer-prompt-wrap.is-expanded,
+.composer-prompt-wrap:focus-within {
+  height: 92px;
+  min-height: 92px;
+  max-height: 200px;
+  flex: 0 0 auto;
+  overflow-y: auto;
+}
+
+#taskPrompt,
+.composer-textarea {
+  display: block;
+  width: 100%;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  flex: 0 0 34px;
+  line-height: 1.35;
+  resize: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  padding: 4px 0;
+  outline: none;
+  overflow-y: auto;
+}
+
+.composer-prompt-wrap.is-expanded #taskPrompt,
+.composer-prompt-wrap.is-expanded .composer-textarea,
+#taskPrompt:focus,
+.composer-textarea:focus {
+  height: 86px;
+  min-height: 86px;
+  max-height: 185px;
+  flex: 0 0 auto;
+}
+
+.composer-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.composer-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.add-file-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #52525b;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-file-btn:hover {
+  border-color: #6ee7b7;
+}
+
+.file-status-text {
+  font-size: 0.66rem;
+  color: #9ca3af;
+}
+
+.kb-sop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.dept-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dept-caption {
+  font-size: 0.56rem;
+  color: #9ca3af;
+}
+
+.dept-select {
+  background: #275943;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inspect-btn {
+  margin-left: auto;
+  background: #6ee7b7;
+  color: #064e3b;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inspect-btn:hover {
+  background: #34d399;
+}
+
+.send-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: #357a5c;
+  color: #ffffff;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background: #275943;
+}
+
+/* Right Specific Task Execution Card */
+.task-header-toggle,
+#specificTaskToggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-toggle-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  background: transparent;
+  border: none;
+  color: #d4d8d6;
+  font-size: 0.72rem;
+  line-height: 1;
+  padding: 2px 8px 4px 8px;
+  cursor: pointer;
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+
+.task-toggle-arrow:hover {
+  color: #ffffff;
+}
+
+.task-toggle-arrow.is-open {
+  transform: rotate(180deg);
+}
+
+#specificTaskList {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  pointer-events: none;
+  transition: max-height 0.2s ease, opacity 0.16s ease, margin-top 0.2s ease;
+}
+
+#specificTaskList.is-open {
+  max-height: 320px;
+  opacity: 1;
+  margin-top: 10px;
+  pointer-events: auto;
+}
+
+.preset-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.74rem;
+}
+
+.preset-task-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #ecfdf5;
+}
+
+.preset-task-list li:hover {
+  color: #6ee7b7;
+}
+
+.preset-task-list li::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #6ee7b7;
+  flex-shrink: 0;
+}
+
+#specificTaskList li[data-skill] {
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+#specificTaskList li[data-skill]:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Helper & Modal Styles */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: #374151;
+  color: #e5e7eb;
+}
+
+.block-label-dark {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.expanded-full {
+  max-width: 100%;
+  width: 100%;
+}
+
+.is-placeholder {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.is-stopping {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.preview-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.6);
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.preview-modal__dialog {
+  width: min(860px, 92vw);
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: auto;
+}
+
+.preview-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .sidebar h1 {
+    font-size: 1.2rem;
+  }
+
+  .sidebar-subtitle,
+  .sidebar-spacer {
+    display: none;
+  }
+
+  .sidebar .dev-panel,
+  .sidebar #devPanel.is-open,
+  .sidebar #devPanel.is-closing {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 6px;
+    padding: 7px 10px;
+    width: 100%;
+  }
+
+  .sidebar .dev-panel__title {
+    margin: 0 4px 0 0;
+    white-space: nowrap;
+  }
+
+  .sidebar .dev-panel label {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .workspace {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .workspace-inner {
+    gap: 10px;
+  }
+
+  .stream-area.is-welcome {
+    min-height: 140px;
+    padding: 8px 0;
+  }
+
+  .preview-card__body {
+    min-height: 96px;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  #companionGif {
+    width: 72px;
+  }
+
+  .companion-floating {
+    padding-left: 12px;
+    margin-top: 0;
+  }
+
+  .review-bar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+
+  #inputPanel.bottom-deck,
+  .bottom-deck {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 0;
+    background: transparent;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stream-area {
+    padding-bottom: 16px;
+  }
+
+  .deck-card {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .deck-card--composer {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .deck-card--sheet,
+  .deck-card--tasks {
+    order: 1;
+  }
+
+  .preset-task-list {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  #inputPanel.bottom-deck,
+  .bottom-deck {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .deck-card--composer {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep left sidebar locked to the viewport height on desktop */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* Fix oblong thinking/chat bubble wrapping and stop button clickability */
+#runTaskBtn,
+.send-btn,
+.send-btn.is-stopping {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.thinking-block,
+#thinkingBlock,
+.thinking-pill,
+.status-pill,
+.chat-bubble,
+.chat-bubble--assistant,
+.chat-bubble--user {
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.thinking-block,
+#thinkingBlock,
+.thinking-pill,
+.status-pill {
+  border-radius: 14px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Fix long user chat bubble shape and send/stop button clickability */
+.chat-bubble--user,
+.user-bubble {
+  width: auto !important;
+  max-width: min(460px, 85%) !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border-radius: 18px !important;
+  padding: 10px 16px !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+#runTaskBtn,
+.send-btn,
+.send-btn.is-stopping {
+  position: relative !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Change chat bubble color to #275943 */
+.chat-bubble--user,
+.user-bubble {
+  background: #275943 !important;
+  color: #ffffff !important;
+}
+
+/* Match input box / composer width to review-bar (max-width: 640px) */
+#inputPanel.bottom-deck,
+.bottom-deck {
+  grid-template-columns: 205px minmax(0, 640px) 205px !important;
+  justify-content: center !important;
+}
+
+.deck-card--composer {
+  width: 100% !important;
+  max-width: 640px !important;
+}
+
+/* Equal initial height across all 3 bottom-deck cards & left card interactivity */
+.bottom-deck {
+  align-items: stretch !important;
+}
+
+.bottom-deck .deck-card {
+  height: 116px !important;
+  min-height: 116px !important;
+  max-height: 116px !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  gap: 6px !important;
+}
+
+.bottom-deck .deck-card--composer.is-composing,
+.bottom-deck .deck-card--composer:focus-within {
+  height: auto !important;
+  min-height: 116px !important;
+  max-height: 260px !important;
+}
+
+.deck-card--sheet,
+.deck-card--sheet * {
+  pointer-events: auto !important;
+}
+
+#taskSheet,
+#workspaceSelect {
+  position: relative !important;
+  z-index: 6 !important;
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+
+#workspaceSelect {
+  cursor: pointer !important;
+}
+
+@media (max-width: 980px) {
+  .bottom-deck .deck-card {
+    height: auto !important;
+    min-height: 104px !important;
+    max-height: none !important;
+  }
+}
+
+/* Fix composer expansion clipping & keep review bar above bottom deck */
+.bottom-deck {
+  align-items: flex-end !important;
+  padding-bottom: 12px !important;
+}
+
+.bottom-deck .deck-card:not(.deck-card--composer) {
+  height: 116px !important;
+  min-height: 116px !important;
+  max-height: 116px !important;
+}
+
+.bottom-deck .deck-card--composer {
+  height: auto !important;
+  min-height: 116px !important;
+  max-height: 240px !important;
+  justify-content: space-between !important;
+  overflow: visible !important;
+}
+
+.bottom-deck .deck-card--composer .composer-prompt-wrap {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  flex: 0 0 32px !important;
+}
+
+.bottom-deck .deck-card--composer.is-expanded .composer-prompt-wrap,
+.bottom-deck .deck-card--composer:focus-within .composer-prompt-wrap {
+  height: 64px !important;
+  min-height: 64px !important;
+  max-height: 110px !important;
+  flex: 0 0 auto !important;
+}
+
+.bottom-deck .deck-card--composer #taskPrompt,
+.bottom-deck .deck-card--composer .composer-textarea {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  flex: 0 0 30px !important;
+}
+
+.bottom-deck .deck-card--composer.is-expanded #taskPrompt,
+.bottom-deck .deck-card--composer.is-expanded .composer-textarea,
+.bottom-deck .deck-card--composer:focus-within #taskPrompt,
+.bottom-deck .deck-card--composer:focus-within .composer-textarea {
+  height: 60px !important;
+  min-height: 60px !important;
+  max-height: 100px !important;
+  flex: 0 0 auto !important;
+}
+
+.bottom-deck .deck-card--composer .composer-toolbar {
+  flex-shrink: 0 !important;
+  margin-top: 4px !important;
+}
+
+.stream-area {
+  padding-bottom: 240px !important;
+}
+
+#reviewBar,
+.review-bar {
+  position: relative !important;
+  z-index: 45 !important;
+  margin-bottom: 12px !important;
+}
+
+/* White task arrow, clickable upper zone, and allow Specific Task Execution to expand */
+.deck-card--tasks {
+  position: relative !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  overflow: visible !important;
+}
+
+.bottom-deck .deck-card.deck-card--tasks {
+  max-height: 116px !important;
+  transition: max-height 0.22s ease !important;
+}
+
+.bottom-deck .deck-card.deck-card--tasks:has(#specificTaskList.is-open),
+.bottom-deck .deck-card.deck-card--tasks.is-expanded {
+  height: auto !important;
+  min-height: 116px !important;
+  max-height: 360px !important;
+}
+
+#specificTaskToggle,
+.task-toggle-arrow {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  width: 100% !important;
+  padding: 6px 8px 8px 8px !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+.task-header-toggle {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+#specificTaskList {
+  position: relative !important;
+  z-index: 5 !important;
+  cursor: default !important;
+}
+
+#specificTaskList.is-open {
+  max-height: 280px !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  overflow-y: auto !important;
+}
+
+/* Position review bar cleanly above the fixed bottom deck without overlapping the composer */
+.stream-area {
+  padding-bottom: 270px !important;
+}
+
+#reviewBar,
+.review-bar {
+  position: relative !important;
+  z-index: 45 !important;
+  margin-top: 12px !important;
+  margin-bottom: 28px !important;
+  flex-shrink: 0 !important;
+}
+
+#inputPanel.bottom-deck,
+.bottom-deck {
+  z-index: 40 !important;
+  background: #ffffff !important;
+  padding-top: 10px !important;
+}
+
+/* Keep reviewBar stacked cleanly above composer with zero overlap */
+.composer-review-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  align-self: flex-end !important;
+}
+
+.composer-review-dock #reviewBar,
+.composer-review-dock .review-bar {
+  position: static !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 !important;
+  z-index: 46 !important;
+}
+
+.composer-review-dock .deck-card--composer {
+  width: 100% !important;
+  max-width: 640px !important;
+}
+
+.stream-area {
+  padding-bottom: 240px !important;
+}
+
+/* Style #taskDept dropdown cleanly */
+#taskDept,
+.dept-select {
+  background-color: #275943 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  outline: none !important;
+}
+
+#taskDept option,
+.dept-select option {
+  background-color: #1f4736 !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+}
+
+/* Align Department dropdown to Inspect File with tiny caption label */
+.composer-toolbar {
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+.dept-group {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  gap: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.dept-caption {
+  font-size: 0.52rem !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
+  color: #cbd5e1 !important;
+  margin: 0 0 1px 1px !important;
+  padding: 0 !important;
+}
+
+#taskDept,
+.dept-select {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  line-height: 28px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+
+.inspect-btn {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
+  line-height: 28px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0 0 auto !important;
+}
+
+/* Fix composer toolbar alignment and prevent send/stop button clipping */
+.deck-card--composer {
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.composer-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.composer-toolbar .add-file-btn,
+.composer-toolbar .file-status-text,
+.composer-toolbar .kb-sop-toggle,
+.composer-toolbar .dept-group,
+.composer-toolbar .inspect-btn,
+.composer-toolbar #runTaskBtn,
+.composer-toolbar .send-btn {
+  flex-shrink: 0 !important;
+}
+
+.composer-toolbar .file-status-text {
+  max-width: 90px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  line-height: 28px !important;
+}
+
+.composer-toolbar .add-file-btn,
+.composer-toolbar .kb-sop-toggle {
+  height: 28px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.composer-toolbar .inspect-btn {
+  margin-left: auto !important;
+  height: 28px !important;
+  padding: 0 11px !important;
+  font-size: 0.7rem !important;
+}
+
+.composer-toolbar #runTaskBtn,
+.composer-toolbar .send-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  margin-left: 0 !important;
+}
+
+@media (max-width: 980px) {
+  .composer-toolbar {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+  }
+}
+
+/* Hard height limit on preview card and stage */
+.output-panel,
+.workspace-inner,
+.workspace {
+  min-height: 0 !important;
+}
+
+#previewCard,
+.preview-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 280px !important;
+  min-height: 280px !important;
+  max-height: 280px !important;
+  overflow: hidden !important;
+  flex: 0 0 280px !important;
+}
+
+#previewCard .preview-card__head {
+  flex: 0 0 auto !important;
+}
+
+#previewStage,
+.preview-card__body {
+  display: block !important;
+  flex: 1 1 auto !important;
+  height: 242px !important;
+  min-height: 0 !important;
+  max-height: 242px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  padding: 12px 16px !important;
+  font-size: 0.84rem !important;
+  line-height: 1.45 !important;
+  color: #1f2937 !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+#previewStage .doc-render,
+.preview-card__body .doc-render {
+  max-width: 100% !important;
+}
+
+#previewStage .doc-table-wrap,
+.preview-card__body .doc-table-wrap {
+  width: 100% !important;
+  max-height: 190px !important;
+  overflow: auto !important;
+  margin: 6px 0 10px 0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+}
+
+#previewStage table,
+.preview-card__body table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.78rem !important;
+}
+
+#previewStage th,
+#previewStage td,
+.preview-card__body th,
+.preview-card__body td {
+  border: 1px solid #e2e8f0 !important;
+  padding: 5px 8px !important;
+  text-align: left !important;
+}
+
+#previewStage th,
+.preview-card__body th {
+  background: #f1f5f9 !important;
+  font-weight: 700 !important;
+  position: sticky !important;
+  top: 0 !important;
+}
+
+/* === CLEAN CONSOLIDATED UI OVERRIDES === */
+/* 1. Viewport-locked sidebar on desktop */
+.sidebar {
+  position: sticky !important;
+  top: 0 !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow-y: auto !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    position: static !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+}
+
+/* 2. Welcome screen & chat bubble wrapping/colors */
+.stream-area.is-welcome #previewCard,
+.stream-area.is-welcome #copyBtn,
+.stream-area.is-welcome #reviewBar,
+.stream-area.is-welcome #rawJsonDetails,
+.stream-area.is-welcome #thinkingBlock {
+  display: none !important;
+}
+
+.chat-bubble--user,
+.user-bubble {
+  background: #275943 !important;
+  color: #ffffff !important;
+  width: auto !important;
+  max-width: min(460px, 85%) !important;
+  min-width: 0 !important;
+  height: auto !important;
+  border-radius: 18px !important;
+  padding: 10px 16px !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+.thinking-block,
+#thinkingBlock,
+.chat-bubble--assistant {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  border-radius: 14px !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* 3. Bottom deck alignment, equal initial card height, review bar dock, and toolbar */
+.stream-area {
+  padding-bottom: 240px !important;
+}
+
+#inputPanel.bottom-deck,
+.bottom-deck {
+  z-index: 40 !important;
+  grid-template-columns: 205px minmax(0, 640px) 205px !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  padding: 0 28px 14px !important;
+  background: #ffffff !important;
+}
+
+.bottom-deck .deck-card:not(.deck-card--composer) {
+  height: 116px !important;
+  min-height: 116px !important;
+  max-height: 116px !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  gap: 6px !important;
+}
+
+.composer-review-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 640px !important;
+}
+
+.composer-review-dock #reviewBar,
+.composer-review-dock .review-bar {
+  position: static !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 !important;
+  z-index: 46 !important;
+}
+
+.bottom-deck .deck-card--composer {
+  width: 100% !important;
+  max-width: 640px !important;
+  height: auto !important;
+  min-height: 116px !important;
+  max-height: 240px !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  gap: 8px !important;
+  overflow: hidden !important;
+}
+
+.bottom-deck .deck-card--composer .composer-prompt-wrap {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  flex: 0 0 32px !important;
+}
+
+.bottom-deck .deck-card--composer.is-expanded .composer-prompt-wrap,
+.bottom-deck .deck-card--composer:focus-within .composer-prompt-wrap {
+  height: 60px !important;
+  min-height: 60px !important;
+  max-height: 105px !important;
+  flex: 0 0 auto !important;
+}
+
+.composer-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.composer-toolbar .add-file-btn,
+.composer-toolbar .file-status-text,
+.composer-toolbar .kb-sop-toggle,
+.composer-toolbar .dept-group,
+.composer-toolbar .inspect-btn,
+.composer-toolbar #runTaskBtn,
+.composer-toolbar .send-btn {
+  flex-shrink: 0 !important;
+}
+
+.dept-group {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-end !important;
+  gap: 1px !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+.dept-caption {
+  font-size: 0.52rem !important;
+  line-height: 1 !important;
+  color: #cbd5e1 !important;
+  margin: 0 0 1px 1px !important;
+}
+
+#taskDept,
+.dept-select {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  line-height: 28px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  background-color: #275943 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 6px !important;
+}
+
+#taskDept option,
+.dept-select option {
+  background-color: #1f4736 !important;
+  color: #ffffff !important;
+}
+
+.composer-toolbar .inspect-btn {
+  margin-left: auto !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  font-size: 0.7rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.composer-toolbar #runTaskBtn,
+.composer-toolbar .send-btn {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  margin-left: 0 !important;
+  position: relative !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* 4. Specific Task Execution card expansion & white arrow */
+.deck-card--tasks {
+  position: relative !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  overflow: visible !important;
+}
+
+.bottom-deck .deck-card.deck-card--tasks:has(#specificTaskList.is-open),
+.bottom-deck .deck-card.deck-card--tasks.is-expanded {
+  height: auto !important;
+  min-height: 116px !important;
+  max-height: 360px !important;
+}
+
+#specificTaskToggle,
+.task-toggle-arrow {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+#specificTaskList.is-open {
+  max-height: 260px !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  overflow-y: auto !important;
+}
+
+/* 5. Capped file preview height & table formatting */
+#previewCard,
+.preview-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 280px !important;
+  min-height: 280px !important;
+  max-height: 280px !important;
+  overflow: hidden !important;
+  flex: 0 0 280px !important;
+}
+
+#previewStage,
+.preview-card__body {
+  display: block !important;
+  flex: 1 1 auto !important;
+  height: 242px !important;
+  min-height: 0 !important;
+  max-height: 242px !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  padding: 12px 16px !important;
+  font-size: 0.84rem !important;
+  line-height: 1.45 !important;
+  color: #1f2937 !important;
+  text-align: left !important;
+}
+
+#previewStage .doc-table-wrap,
+.preview-card__body .doc-table-wrap {
+  width: 100% !important;
+  max-height: 190px !important;
+  overflow: auto !important;
+  margin: 6px 0 10px 0 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+}
+
+#previewStage table,
+.preview-card__body table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.78rem !important;
+}
+
+#previewStage th,
+#previewStage td,
+.preview-card__body th,
+.preview-card__body td {
+  border: 1px solid #e2e8f0 !important;
+  padding: 5px 8px !important;
+  text-align: left !important;
+}
+
+#previewStage th,
+.preview-card__body th {
+  background: #f1f5f9 !important;
+  font-weight: 700 !important;
+}
+
+/* Ensure file input, chips, buttons, and inputs are never blocked */
+#taskFilePicker,
+.add-file-btn,
+#stagedFilesList,
+.staged-tiles,
+.file-chip,
+.chip-remove,
+#taskPrompt,
+#taskSheet,
+#workspaceSelect,
+#taskDept,
+#inspectBtn,
+#runTaskBtn {
+  pointer-events: auto !important;
+}
+
+#stagedFilesList,
+.staged-tiles {
+  position: relative !important;
+  z-index: 12 !important;
+  max-height: 104px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+/* === CLEAN WORKING UI RULES === */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+.stream-area.is-welcome #previewCard,
+.stream-area.is-welcome #copyBtn,
+.stream-area.is-welcome #reviewBar,
+.stream-area.is-welcome #rawJsonDetails,
+.stream-area.is-welcome #thinkingBlock {
+  display: none !important;
+}
+
+.chat-bubble--user,
+.user-bubble {
+  background: #275943;
+  color: #ffffff;
+  width: auto;
+  max-width: min(460px, 85%);
+  min-width: 0;
+  height: auto;
+  border-radius: 18px;
+  padding: 10px 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.thinking-block,
+#thinkingBlock,
+.chat-bubble--assistant {
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  border-radius: 14px;
+}
+
+.stream-area {
+  padding-bottom: 220px;
+}
+
+#inputPanel.bottom-deck,
+.bottom-deck {
+  z-index: 40;
+  grid-template-columns: 205px minmax(0, 640px) 205px;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 28px 14px;
+  background: #ffffff;
+}
+
+.bottom-deck .deck-card:not(.deck-card--composer) {
+  min-height: 112px;
+  justify-content: space-between;
+  padding: 10px 14px;
+  gap: 6px;
+}
+
+.bottom-deck .deck-card--composer {
+  width: 100%;
+  max-width: 640px;
+  min-height: 112px;
+  max-height: 240px;
+  justify-content: space-between;
+  padding: 10px 14px;
+  gap: 8px;
+  overflow: visible;
+}
+
+.composer-toolbar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dept-group {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1px;
+  margin: 0;
+  line-height: 1;
+}
+
+.dept-caption {
+  font-size: 0.52rem;
+  line-height: 1;
+  color: #cbd5e1;
+  margin: 0 0 1px 1px;
+}
+
+#taskDept,
+.dept-select {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: #275943;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+}
+
+#taskDept option,
+.dept-select option {
+  background-color: #1f4736;
+  color: #ffffff;
+}
+
+.composer-toolbar .inspect-btn {
+  margin-left: auto;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+.composer-toolbar #runTaskBtn,
+.composer-toolbar .send-btn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  margin-left: 0;
+}
+
+#specificTaskToggle,
+.task-toggle-arrow {
+  color: #ffffff;
+  fill: #ffffff;
+}
+
+#previewCard,
+.preview-card {
+  max-height: 280px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#previewStage,
+.preview-card__body {
+  display: block;
+  max-height: 238px;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 12px 16px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #1f2937;
+  text-align: left;
+}
+
+#previewStage .doc-table-wrap,
+.preview-card__body .doc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 6px 0 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+#previewStage table,
+.preview-card__body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+#previewStage th,
+#previewStage td,
+.preview-card__body th,
+.preview-card__body td {
+  border: 1px solid #e2e8f0;
+  padding: 5px 8px;
+  text-align: left;
+}
+
+#previewStage th,
+.preview-card__body th {
+  background: #f1f5f9;
+  font-weight: 700;
+}
+
+/* Bordered table formatting inside maximized preview modal */
+#modalStage,
+.preview-modal__dialog .doc-render {
+  color: #1f2937 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+  text-align: left !important;
+}
+
+#modalStage h3,
+.preview-modal__dialog h3 {
+  margin: 14px 0 6px 0 !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+}
+
+#modalStage p,
+.preview-modal__dialog p {
+  margin: 0 0 6px 0 !important;
+}
+
+#modalStage .doc-table-wrap,
+.preview-modal__dialog .doc-table-wrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+  margin: 8px 0 14px 0 !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 6px !important;
+}
+
+#modalStage table,
+.preview-modal__dialog table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.84rem !important;
+}
+
+#modalStage th,
+#modalStage td,
+.preview-modal__dialog th,
+.preview-modal__dialog td {
+  border: 1px solid #cbd5e1 !important;
+  padding: 7px 10px !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+#modalStage th,
+.preview-modal__dialog th {
+  background: #f1f5f9 !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+#modalStage tr:nth-child(even) td,
+.preview-modal__dialog tr:nth-child(even) td {
+  background: #f8fafc !important;
+}
+
+/* Keep modal preview stage and preview card styled with height cap and grid tables */
+#previewCard,
+.preview-card {
+  max-height: 280px !important;
+  overflow: hidden !important;
+  flex-direction: column !important;
+}
+
+#previewStage,
+.preview-card__body {
+  display: block !important;
+  max-height: 238px !important;
+  overflow: auto !important;
+  padding: 12px 16px !important;
+  font-size: 0.84rem !important;
+  line-height: 1.45 !important;
+  color: #1f2937 !important;
+  text-align: left !important;
+}
+
+#modalStage .doc-table-wrap,
+.preview-modal__dialog .doc-table-wrap,
+#previewStage .doc-table-wrap,
+.preview-card__body .doc-table-wrap {
+  width: 100% !important;
+  overflow-x: auto !important;
+  margin: 8px 0 12px 0 !important;
+  border: 1px solid #94a3b8 !important;
+  border-radius: 6px !important;
+}
+
+#modalStage table,
+.preview-modal__dialog table,
+#previewStage table,
+.preview-card__body table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.82rem !important;
+}
+
+#modalStage th,
+#modalStage td,
+.preview-modal__dialog th,
+.preview-modal__dialog td,
+#previewStage th,
+#previewStage td,
+.preview-card__body th,
+.preview-card__body td {
+  border: 1px solid #cbd5e1 !important;
+  padding: 6px 10px !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+
+#modalStage th,
+.preview-modal__dialog th,
+#previewStage th,
+.preview-card__body th {
+  background: #f1f5f9 !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+
+/* Hide preview card while streaming to prevent transient empty card flashes */
+.stream-area.is-streaming #previewCard,
+.stream-area.is-streaming .preview-card {
+  display: none !important;
+}
+/* === ASSISTANT HEADER & SKILL BADGE CONSISTENCY === */
+.ai-head,
+.ai-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #374151;
+  line-height: 1.3;
+}
+
+.ai-head .block-label-dark,
+.ai-label .block-label-dark {
+  background: transparent !important;
+  color: #374151 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-weight: 700;
+}
+
+.ai-head .badge,
+.ai-label .badge,
+#skillBadge.badge {
+  display: inline-flex;
+  align-items: center;
+  background: #374151;
+  color: #f9fafb;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+/* === CUSTOM PREVIEW HEIGHT === */
+#previewCard,
+.preview-card {
+  height: 380px !important;
+  min-height: 220px !important;
+  max-height: 380px !important;
+  flex: 0 0 380px !important;
+}
+
+#previewStage,
+.preview-card__body {
+  height: 340px !important;
+  min-height: 180px !important;
+  max-height: 340px !important;
+}
+/* === CLEAN DOCK CLEARANCE, SIDE CARD ALIGNMENT & JSON SCROLL CAP === */
+.stream-area {
+  padding-bottom: 168px !important;
+}
+
+#inputPanel.bottom-deck,
+.bottom-deck {
+  position: fixed !important;
+  left: var(--sidebar-width) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 40 !important;
+  grid-template-columns: 205px minmax(0, 640px) 205px !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  gap: 14px !important;
+  padding: 8px 28px 12px !important;
+  background: #ffffff !important;
+}
+
+.bottom-deck .deck-card:not(.deck-card--composer) {
+  align-self: flex-end !important;
+  min-height: 112px !important;
+  height: auto !important;
+  max-height: 320px !important;
+}
+
+.composer-review-dock {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 640px !important;
+}
+
+.composer-review-dock #reviewBar,
+.composer-review-dock .review-bar {
+  position: static !important;
+  width: 100% !important;
+  max-width: 640px !important;
+  margin: 0 !important;
+}
+
+#rawJson.expanded-full,
+#rawJson {
+  max-height: 220px !important;
+  overflow-y: auto !important;
+}
+
+@media (max-width: 980px) {
+  .stream-area {
+    padding-bottom: 24px !important;
+  }
+
+  #inputPanel.bottom-deck,
+  .bottom-deck {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    grid-template-columns: 1fr 1fr !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+}
+/* === TRANSPARENT BOTTOM DOCK & BOUNDED SPECIFIC TASK CARD === */
+#inputPanel.bottom-deck,
+.bottom-deck {
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+#inputPanel.bottom-deck .deck-card,
+#inputPanel.bottom-deck .composer-review-dock,
+.bottom-deck .deck-card,
+.bottom-deck .composer-review-dock {
+  pointer-events: auto !important;
+}
+
+.bottom-deck .deck-card--tasks,
+.deck-card--tasks {
+  background: #275943 !important;
+  max-height: 260px !important;
+  overflow: hidden !important;
+}
+
+#specificTaskList.is-open {
+  max-height: 185px !important;
+  overflow-y: auto !important;
+}

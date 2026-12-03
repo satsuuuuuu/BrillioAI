@@ -38,6 +38,78 @@ def _clean_locator(val: str) -> str:
 
 
 
+def strip_thinking_blocks(text: str) -> str:
+    if not text:
+        return ""
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    return cleaned.strip()
+
+
+class StreamingThinkStripper:
+    """Safely strips <think>...</think> blocks even when tags span chunks."""
+
+    _OPEN = "<think>"
+    _CLOSE = "</think>"
+
+    def __init__(self) -> None:
+        self._buf = ""
+        self._in_think = False
+
+    def feed(self, chunk: str) -> str:
+        if not chunk:
+            return ""
+        self._buf += chunk
+        out: list[str] = []
+
+        while self._buf:
+            if not self._in_think:
+                idx = self._buf.lower().find(self._OPEN)
+                if idx == -1:
+                    # Hold back possible partial "<think>" prefix at tail
+                    keep = min(len(self._buf), len(self._OPEN) - 1)
+                    if keep > 0 and "<" in self._buf[-keep:]:
+                        cut = self._buf.rfind("<")
+                        out.append(self._buf[:cut])
+                        self._buf = self._buf[cut:]
+                        break
+                    out.append(self._buf)
+                    self._buf = ""
+                    break
+                out.append(self._buf[:idx])
+                self._buf = self._buf[idx + len(self._OPEN):]
+                self._in_think = True
+            else:
+                end_idx = self._buf.lower().find(self._CLOSE)
+                if end_idx == -1:
+                    keep = min(len(self._buf), len(self._CLOSE) - 1)
+                    if keep > 0 and "<" in self._buf[-keep:]:
+                        self._buf = self._buf[self._buf.rfind("<"):]
+                    else:
+                        self._buf = ""
+                    break
+                self._buf = self._buf[end_idx + len(self._CLOSE):]
+                self._in_think = False
+
+        return "".join(out)
+
+    def flush(self) -> str:
+        rem = "" if self._in_think else self._buf
+        self._buf = ""
+        self._in_think = False
+        return strip_thinking_blocks(rem)
+
+
+def is_context_length_error(err: Exception | str) -> bool:
+    msg = str(err).lower()
+    return any(k in msg for k in (
+        "context length",
+        "exceeds the available context",
+        "num_ctx",
+        "prompt too long",
+        "400",
+    ))
+
+
 ZERO_SKIP_EXTS = {".docx", ".xlsx", ".xlsm", ".pdf"}
 
 DEFAULT_SYSTEM_PROMPT = """You are Brillio AI Companion, the internal assistant for Brillio Research.
@@ -344,11 +416,11 @@ Skills:
 
 Return JSON with keys: "skill", "export_format", "document_title", "operations"."""
 
-    raw_plan = await generate_chat_response(
+    raw_plan = strip_thinking_blocks(await generate_chat_response(
         [{"role": "user", "content": planner_prompt}],
         temperature=0.0,
         response_format="json",
-    )
+    ))
     try:
         return _extract_json_block(raw_plan)
     except Exception:
@@ -460,13 +532,13 @@ async def execute_user_task(
     if skill == "br_dp_002_explain":
         dp002 = _load_br_dp_002_bundle()
         sop_text = dp002["full_sop"] or "BR-DP-002 SOP files were not found under storage/knowledge_base."
-        ans = await generate_chat_response(
+        ans = strip_thinking_blocks(await generate_chat_response(
             [
                 {"role": "system", "content": DEFAULT_SYSTEM_PROMPT},
                 {"role": "user", "content": f"Explain BR-DP-002 clearly using only these SOP instructions:\n\n{sop_text}\n\nQuestion: {user_request}"},
             ],
             temperature=0.1,
-        )
+        ))
         return {
             "skill_used": "br_dp_002_explain",
             "answer": ans,
@@ -573,10 +645,10 @@ async def execute_user_task(
         transformed_df, steps = _apply_tabular_operations(df, plan.get("operations") or [])
         export_fmt = str(plan.get("export_format") or ("xlsx" if "excel" in user_request.lower() else "csv")).lower()
         artifact_file = _save_dataframe_artifact(transformed_df, f"{Path(target_name).stem}_processed", export_fmt)
-        answer = await generate_chat_response(
+        answer = strip_thinking_blocks(await generate_chat_response(
             [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": f"Summarize these completed data steps on '{target_name}' concisely:\n{steps}"}],
             temperature=0.1,
-        )
+        ))
         return {
             "skill_used": "tabular_transform",
             "answer": answer,
@@ -599,10 +671,10 @@ async def execute_user_task(
             prompt_parts.append(f"Zero-Skip / Attached File Findings ({len(inspections)}):\n{files_text}")
         if kb_context:
             prompt_parts.append(kb_context)
-        raw_body_md = await generate_chat_response(
+        raw_body_md = strip_thinking_blocks(await generate_chat_response(
             [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": "\n\n".join(prompt_parts)}],
             temperature=0.2,
-        )
+        ))
         body_md = _clean_generated_doc_markdown(raw_body_md)
         artifact_file = _save_document_artifact(doc_title, body_md, export_fmt)
         steps = [f"Generated {export_fmt.upper()} document '{artifact_file}'."]
@@ -635,10 +707,10 @@ async def execute_user_task(
         context_sections.append(f"{kb_context}")
     context_sections.append(f"User Request:\n{user_request}")
 
-    answer = await generate_chat_response(
+    answer = strip_thinking_blocks(await generate_chat_response(
         [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": "\n\n".join(context_sections)}],
         temperature=0.1,
-    )
+    ))
     steps = [f"Inspected {len(inspections)} attached file(s) and generated grounded response."] if inspections else []
     if zs_results:
         steps.append(f"Executed Plan 1 zero-skip map-reduce across {len(zs_results)} document(s).")
@@ -708,6 +780,7 @@ async def execute_user_task_stream(
         sop_text = dp002["full_sop"] or "BR-DP-002 SOP files were not found under storage/knowledge_base."
         yield {"event": "thinking", "data": "[Stage 4/4] TRIGGER.md matched explanation-only request. Answering from BR-DP-002 SOPs...\n"}
         full_explain: list[str] = []
+        _think_stripper = StreamingThinkStripper()
         async for chunk in stream_chat_response(
             [
                 {"role": "system", "content": DEFAULT_SYSTEM_PROMPT},
@@ -808,6 +881,7 @@ async def execute_user_task_stream(
             f"{schema_brief}\n\nUser request: {user_request}"
         )
         try:
+            _think_stripper = StreamingThinkStripper()
             async for chunk in stream_chat_response(
                 [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": reason_prompt}],
                 temperature=0.1,
@@ -864,6 +938,7 @@ async def execute_user_task_stream(
             f"{schema_brief}\n\nUser request: {user_request}"
         )
         try:
+            _think_stripper = StreamingThinkStripper()
             async for chunk in stream_chat_response(
                 [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": reason_prompt}],
                 temperature=0.1,
@@ -921,6 +996,7 @@ async def execute_user_task_stream(
         yield {"event": "thinking", "data": f" -> Saved '{artifact_file}'. Summarizing results...\n"}
 
         full_answer: list[str] = []
+        _think_stripper = StreamingThinkStripper()
         async for chunk in stream_chat_response(
             [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": f"Summarize these completed data steps on '{target_name}' concisely:\n{steps}"}],
             temperature=0.1,
@@ -1192,6 +1268,7 @@ async def execute_user_task_stream(
             synth_prompt.append(f"Context:\n{hint_txt[:2000]}")
 
         full_answer = []
+        _think_stripper = StreamingThinkStripper()
         async for chunk in stream_chat_response(
             [
                 {"role": "system", "content": DEFAULT_SYSTEM_PROMPT},
@@ -1242,13 +1319,18 @@ async def execute_user_task_stream(
             prompt_parts.append(kb_context)
 
         raw_answer = []
+        _think_stripper = StreamingThinkStripper()
         async for chunk in stream_chat_response(
-            [{"role": "system", "content": DEFAULT_SYSTEM_PROMPT}, {"role": "user", "content": "\n\n".join(prompt_parts)}],
+            [{"role": "system", "content": "You are Brillio AI Companion. Write clear, concise, structured markdown directly without long preambles."}, {"role": "user", "content": "\n\n".join(prompt_parts)[:6000]}],
             temperature=0.2,
-            think=True,
+            think=False,
+            num_ctx=int(os.getenv("DOCGEN_NUM_CTX", "3072")),
+            num_predict=int(os.getenv("DOCGEN_NUM_PREDICT", "1200")),
         ):
             if not isinstance(chunk, dict):
                 continue
+            if chunk.get("error"):
+                raise RuntimeError(str(chunk["error"]))
             c_type = chunk.get("type") or chunk.get("event") or ""
             c_text = (
                 chunk.get("text")
@@ -1257,15 +1339,22 @@ async def execute_user_task_stream(
             )
             c_text = str(c_text)
             if c_type == "thinking":
-                if c_text:
-                    yield {"event": "thinking", "data": c_text}
+                cleaned_t = _think_stripper.feed(c_text) if c_text else ""
+                if cleaned_t:
+                    yield {"event": "thinking", "data": cleaned_t}
             else:
                 if c_text:
+                    cleaned_a = _think_stripper.feed(c_text)
                     raw_answer.append(c_text)
+                    if cleaned_a:
+                        yield {"event": "answer", "data": cleaned_a}
 
-        body_md = _clean_generated_doc_markdown("".join(raw_answer))
-        if body_md:
-            yield {"event": "answer", "data": body_md}
+        flushed_tail = _think_stripper.flush()
+        if flushed_tail:
+            yield {"event": "answer", "data": flushed_tail}
+
+        joined_raw = "".join(raw_answer).strip()
+        body_md = _clean_generated_doc_markdown(joined_raw) or joined_raw or f"# {doc_title}\n\nSummary generated for: {user_request}"
         artifact_file = _save_document_artifact(doc_title, body_md, export_fmt)
         steps = [f"Generated {export_fmt.upper()} document '{artifact_file}'."]
         if zs_results:
@@ -1334,6 +1423,7 @@ async def execute_user_task_stream(
     )
 
     full_answer = []
+    _think_stripper = StreamingThinkStripper()
     async for chunk in stream_chat_response(
         [{"role": "system", "content": grounding_sys}, {"role": "user", "content": "\n\n".join(context_sections)[:22000]}],
         temperature=0.0,

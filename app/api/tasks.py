@@ -54,6 +54,163 @@ async def _collect_input_files(
     return collected
 
 
+
+# === STRUCTURED DOCUMENT & SPREADSHEET PREVIEW HELPER ===
+def _build_rich_preview_payload(file_path: Path) -> dict:
+    ext = file_path.suffix.lower()
+    blocks = []
+    sheets = []
+    plain_lines = []
+
+    if ext == ".docx":
+        try:
+            from docx import Document
+            from docx.oxml.text.paragraph import CT_P
+            from docx.oxml.table import CT_Tbl
+            from docx.text.paragraph import Paragraph
+            from docx.table import Table
+
+            doc = Document(str(file_path))
+            page_num = 1
+            blocks.append({"type": "page_start", "page": page_num})
+
+            for child in doc.element.body.iterchildren():
+                if isinstance(child, CT_P):
+                    has_page_break = bool(
+                        child.xpath('.//w:br[@w:type="page"]') or
+                        child.xpath('.//w:sectPr')
+                    )
+                    p = Paragraph(child, doc)
+                    txt = (p.text or "").strip()
+                    style_name = (p.style.name or "").lower() if p.style else ""
+                    if txt:
+                        plain_lines.append(txt)
+                        if "heading" in style_name or "title" in style_name:
+                            blocks.append({"type": "heading", "text": txt})
+                        else:
+                            blocks.append({"type": "paragraph", "text": txt})
+                    if has_page_break:
+                        page_num += 1
+                        blocks.append({"type": "page_break", "page": page_num})
+                elif isinstance(child, CT_Tbl):
+                    tbl = Table(child, doc)
+                    rows = []
+                    for r in tbl.rows:
+                        row_vals = [" ".join((c.text or "").split()) for c in r.cells]
+                        rows.append(row_vals)
+                        plain_lines.append(" | ".join(row_vals))
+                    if rows:
+                        blocks.append({"type": "table", "rows": rows})
+
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": "\n".join(plain_lines),
+                "blocks": blocks,
+                "sheets": [],
+            }
+        except Exception as exc:
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": f"Unable to parse DOCX preview: {exc}",
+                "blocks": [],
+                "sheets": [],
+            }
+
+    if ext in {".xlsx", ".xls"}:
+        try:
+            import openpyxl
+            wb = openpyxl.load_workbook(str(file_path), data_only=True)
+            for ws in wb.worksheets[:12]:
+                grid = []
+                for row in ws.iter_rows(max_row=250, max_col=30, values_only=True):
+                    vals = ["" if v is None else str(v) for v in row]
+                    if any(v.strip() for v in vals):
+                        grid.append(vals)
+                sheets.append({"name": ws.title, "rows": grid})
+                if not plain_lines and grid:
+                    plain_lines.extend(["\t".join(r) for r in grid[:40]])
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": "\n".join(plain_lines),
+                "blocks": [],
+                "sheets": sheets,
+            }
+        except Exception as exc:
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": f"Unable to parse spreadsheet preview: {exc}",
+                "blocks": [],
+                "sheets": [],
+            }
+
+    if ext == ".csv":
+        try:
+            import csv
+            with file_path.open("r", encoding="utf-8-sig", errors="replace", newline="") as fh:
+                reader = csv.reader(fh)
+                grid = []
+                for idx, row in enumerate(reader):
+                    if idx >= 250:
+                        break
+                    grid.append([str(c) for c in row[:30]])
+            sheets.append({"name": file_path.stem, "rows": grid})
+            plain_lines = ["\t".join(r) for r in grid[:40]]
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": "\n".join(plain_lines),
+                "blocks": [],
+                "sheets": sheets,
+            }
+        except Exception as exc:
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": f"Unable to parse CSV preview: {exc}",
+                "blocks": [],
+                "sheets": [],
+            }
+
+    if ext == ".pdf":
+        try:
+            import fitz
+            doc = fitz.open(str(file_path))
+            for idx, page in enumerate(doc):
+                if idx > 0:
+                    blocks.append({"type": "page_break", "page": idx + 1})
+                else:
+                    blocks.append({"type": "page_start", "page": 1})
+                txt = (page.get_text("text") or "").strip()
+                if txt:
+                    plain_lines.append(txt)
+                    for line in txt.splitlines():
+                        clean = line.strip()
+                        if clean:
+                            blocks.append({"type": "paragraph", "text": clean})
+            return {
+                "file_name": file_path.name,
+                "ext": ext,
+                "preview": "\n".join(plain_lines),
+                "blocks": blocks,
+                "sheets": [],
+            }
+        except Exception:
+            pass
+
+    raw_text = file_path.read_text(encoding="utf-8", errors="replace")
+    return {
+        "file_name": file_path.name,
+        "ext": ext,
+        "preview": raw_text,
+        "blocks": [],
+        "sheets": [],
+    }
+
+
 @router.get("/workspace/files")
 async def list_workspace_files() -> dict:
     files = sorted(
@@ -300,23 +457,17 @@ def _build_artifact_preview(target: Path, max_chars: int = 40000) -> dict:
 
 
 @router.get("/preview/{artifact_name}")
-async def preview_artifact(artifact_name: str) -> dict:
+async def preview_task_output(artifact_name: str):
     safe_name = Path(artifact_name).name
-    out_root = Path(OUTPUTS_DIR).resolve()
-    target = (out_root / safe_name).resolve()
-    if target.parent != out_root or not target.is_file():
-        raise HTTPException(status_code=404, detail="Generated file not found.")
-    try:
-        return _build_artifact_preview(target)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Failed to read preview: {exc}") from exc
-
-class TaskReviewRequest(BaseModel):
-    verdict: str = Field(..., pattern="^(approved|flagged)$")
-    comment: str = Field(default="", max_length=4000)
-    audit_log_id: int | None = None
-    output_excerpt: str = Field(default="", max_length=4000)
-
+    candidates = [
+        Path("storage/outputs") / safe_name,
+        Path("storage/uploads") / safe_name,
+        Path("storage/workspace") / safe_name,
+    ]
+    target = next((p for p in candidates if p.exists() and p.is_file()), None)
+    if target is None:
+        raise HTTPException(status_code=404, detail=f"Preview file not found: {safe_name}")
+    return _build_rich_preview_payload(target)
 
 @router.post("/review")
 async def review_task_output(
