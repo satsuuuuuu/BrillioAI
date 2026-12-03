@@ -69,7 +69,7 @@ not a separate application or product.
   - [x] TG-03.2 Workbook input validation
   - [x] TG-03.3 QPSMR table boundary discovery
   - [x] TG-03.4 Question, panel and product identification
-  - [ ] TG-03.5 Multi-level banner extraction
+  - [x] TG-03.5 Multi-level banner extraction
   - [ ] TG-03.6 Respondent base extraction
   - [ ] TG-03.7 Numerical statistical extraction
   - [ ] TG-03.8 Significance extraction
