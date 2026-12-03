@@ -48,7 +48,7 @@ not a separate application or product.
   - [ ] TG-01.4 Just Right mapping
     - [x] Numerical source analysis
     - [ ] Approve nonstandard scale reporting convention
-  - [ ] TG-01.5 Preference mapping
+  - [x] TG-01.5 Preference mapping
   - [ ] TG-01.6 Overall Liking mapping
   - [ ] TG-01.7 Purchase Intention mapping
   - [ ] TG-01.8 Conditional bases and significance
