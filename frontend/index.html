@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brillio AI Companion</title>
-  <link rel="stylesheet" href="/css/styles.css?v=25" />
+  <link rel="stylesheet" href="/css/styles.css?v=32" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -137,12 +137,30 @@
           </div>
 
           <aside class="deck-card deck-card--tasks">
-            <div class="deck-card__title">Specific Task Execution</div>
-            <ul id="stepsList" class="preset-task-list">
-              <li onclick="if(typeof applyTaskPreset==='function') applyTaskPreset('Generate Showcards using DP-SC-001')">Task Name</li>
-              <li onclick="if(typeof applyTaskPreset==='function') applyTaskPreset('Generate Topline Tables using BR-DP-002')">Task Name</li>
-              <li onclick="if(typeof applyTaskPreset==='function') applyTaskPreset('Audit Questionnaire Data with Zero-Skip Rules')">Task Name</li>
-            </ul>
+            <button id="specificTaskToggle" type="button" class="task-toggle-arrow" aria-expanded="false" aria-label="Toggle Specific Task Execution" title="Toggle tasks">&#9650;</button>
+<div class="deck-card__title">Specific Task Execution</div>
+            <ul class="task-skill-list" id="specificTaskList" style="list-style:none;margin:10px 0 0 0;padding:0;display:flex;flex-direction:column;gap:8px;">
+  <li data-skill="showcard_docx" style="display:flex;align-items:center;gap:8px;font-size:0.88rem;">
+    <span style="width:8px;height:8px;border-radius:999px;background:#52e59a;flex-shrink:0;"></span>
+    <span>Showcard Generation (DP-SC-001)</span>
+  </li>
+  <li data-skill="topline_reconcile" style="display:flex;align-items:center;gap:8px;font-size:0.88rem;">
+    <span style="width:8px;height:8px;border-radius:999px;background:#52e59a;flex-shrink:0;"></span>
+    <span>Topline Reconciliation (BR-DP-002)</span>
+  </li>
+  <li data-skill="qpsmr_prep" style="display:flex;align-items:center;gap:8px;font-size:0.88rem;">
+    <span style="width:8px;height:8px;border-radius:999px;background:#52e59a;flex-shrink:0;"></span>
+    <span>QPSMR Data Prep (BR-DP-001)</span>
+  </li>
+  <li data-skill="document_generate" style="display:flex;align-items:center;gap:8px;font-size:0.88rem;">
+    <span style="width:8px;height:8px;border-radius:999px;background:#52e59a;flex-shrink:0;"></span>
+    <span>Document Generation</span>
+  </li>
+  <li data-skill="data_audit" style="display:flex;align-items:center;gap:8px;font-size:0.88rem;">
+    <span style="width:8px;height:8px;border-radius:999px;background:#52e59a;flex-shrink:0;"></span>
+    <span>Data Audit &amp; Comparison</span>
+  </li>
+</ul>
           </aside>
         </section>
       </div>
@@ -159,7 +177,7 @@
     </div>
   </div>
 
-  <script src="/js/app.js?v=25"></script>
+  <script src="/js/app.js?v=32"></script>
   <script>
     (function () {
       const TARGETS = [
