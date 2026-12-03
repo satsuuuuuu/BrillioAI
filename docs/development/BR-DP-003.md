@@ -1,0 +1,74 @@
+# BR-DP-003 - Topline Generation
+
+## Development Objective
+
+Extend Brillio AI Companion with a deterministic
+processing skill that consolidates individual QPSMR
+panel tables into standardized topline summary templates.
+
+## Development Arrangement
+
+This feature is being developed collaboratively in the
+shared BrillioAI repository.
+
+BrillioAI-Alternative is a local development clone,
+not a separate application or product.
+
+## Accepted Foundation
+
+- TG-00.1: Repository data protection.
+- Security baseline commit: a5b7277.
+- Both developers synchronized.
+- Dedicated local Python 3.12 environment.
+- All 41 pinned dependencies installed.
+- Dependency integrity check passed.
+- Existing regression test passed.
+- PostgreSQL and Ollama connectivity verified.
+
+## Processing Architecture
+
+- Python and openpyxl for deterministic processing.
+- Template-driven variable and statistical mapping.
+- Cell-level source traceability.
+- Preservation of workbook formatting and formulas.
+- No fabricated or estimated missing values.
+- Explicit review status for unresolved mappings.
+- Integration with existing BR-DP-002 checking.
+
+## Development Milestones
+
+- [x] TG-00.1 Repository protection
+- [x] TG-00.2A Python environment setup
+- [x] TG-00.2B Runtime availability verification
+- [x] TG-00.3 Feature branch establishment
+- [ ] TG-01 Reference analysis
+- [ ] TG-02 Processing instructions
+- [ ] TG-03 Panel table parser
+- [ ] TG-04 Topline template parser
+- [ ] TG-05 Variable mapping engine
+- [ ] TG-06 Excel population engine
+- [ ] TG-07 Formatting preservation
+- [ ] TG-08 Quality assurance
+- [ ] TG-09 Application integration
+- [ ] TG-10 Acceptance testing
+- [ ] TG-11 Stable release
+
+## Deferred Integration Requirements
+
+- Verify database isolation and ownership.
+- Verify exact Ollama model tags.
+- Validate embedding dimensions.
+- Review knowledge base ingestion authorization.
+- Validate application startup.
+- Review historical repository data exposure.
+
+## Development Rules
+
+- Test each component before committing.
+- Commit and push every accepted milestone.
+- Use synthetic or explicitly approved test data.
+- Never commit credentials or confidential research files.
+- Preserve existing processing capabilities.
+- Coordinate integration with the original developer.
+- Do not merge incomplete features into main.
+
