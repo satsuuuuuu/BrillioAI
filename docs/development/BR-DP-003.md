@@ -74,7 +74,7 @@ not a separate application or product.
   - [x] TG-03.7 Numerical statistical extraction
   - [x] TG-03.8 Significance extraction
   - [x] TG-03.9 Canonical record deduplication
-  - [ ] TG-03.10 Synthetic fixture and reference testing
+  - [x] TG-03.10 Synthetic fixture and reference testing
   - [ ] TG-03.11 Parser acceptance and version control
 - [ ] TG-04 Topline template parser
 - [ ] TG-05 Variable mapping engine
