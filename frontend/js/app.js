@@ -197,6 +197,7 @@ function renderStagedFiles() {
     const isImg = isImageFile(f);
     const chip = document.createElement('div');
     chip.className = isImg ? 'file-chip is-image' : 'file-chip';
+    chip.dataset.ext = (f.name.split('.').pop() || 'file').toLowerCase();
     let mediaHtml = getFileIconSvg(f.name);
     if (isImg) {
       const objUrl = URL.createObjectURL(f);
@@ -906,4 +907,15 @@ document.addEventListener('DOMContentLoaded', () => {
   showInitialWelcome();
   enforceDefaultAllTeam();
   refreshWorkspace();
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const picker = document.getElementById('taskFilePicker');
+  if (picker && !picker.dataset.boundAddFile) {
+    picker.dataset.boundAddFile = '1';
+    picker.addEventListener('change', (e) => {
+      if (e.target && e.target.files && e.target.files.length) {
+        handleFilesAdded(e.target.files);
+      }
+    });
+  }
 });

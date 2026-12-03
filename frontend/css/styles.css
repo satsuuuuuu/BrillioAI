@@ -1014,3 +1014,172 @@ body {
 .stream-area.is-welcome .answer-actions {
   justify-content: center;
 }
+/* Ensure prompt text box, staged file tiles, and file preview card remain visible */
+.composer-prompt-wrap {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+#taskPrompt,
+.composer-textarea {
+  display: block !important;
+  width: 100%;
+  min-height: 42px;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.staged-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 0;
+}
+
+.staged-tiles:empty {
+  display: none;
+}
+
+#previewCard.is-open,
+#previewCard[style*="display: block"],
+#previewCard[style*="display: flex"] {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+/* Staged file preview cards */
+.staged-tiles {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 12px 0;
+  padding: 2px 2px 6px 2px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.staged-tiles:empty { display: none; }
+.staged-tiles .file-chip,
+.staged-tiles li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 112px;
+  min-width: 112px;
+  max-width: 112px;
+  height: 94px;
+  padding: 22px 8px 8px 8px;
+  border-radius: 12px;
+  background: #6cf5c8;
+  color: #091712;
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+  text-align: center;
+}
+.staged-tiles .file-chip[data-ext="xlsx"],
+.staged-tiles .file-chip[data-ext="xls"],
+.staged-tiles .file-chip[data-ext="csv"] { background: #52e59a; color: #071b11; }
+.staged-tiles .file-chip[data-ext="docx"],
+.staged-tiles .file-chip[data-ext="doc"] { background: #68b5ff; color: #081524; }
+.staged-tiles .file-chip[data-ext="pdf"] { background: #ff7b7b; color: #240909; }
+.staged-tiles .file-chip[data-ext="png"],
+.staged-tiles .file-chip[data-ext="jpg"],
+.staged-tiles .file-chip[data-ext="jpeg"],
+.staged-tiles .file-chip[data-ext="webp"],
+.staged-tiles .file-chip[data-ext="gif"] { background: #ffd166; color: #211803; }
+.staged-tiles .file-chip-thumb,
+.staged-tiles img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: auto;
+}
+.staged-tiles svg {
+  width: 28px;
+  height: 28px;
+  margin: auto;
+  flex-shrink: 0;
+  color: currentColor;
+}
+.staged-tiles span,
+.staged-tiles .file-chip-name {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.staged-tiles button,
+.staged-tiles .remove-file-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #c92a2a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Transparent scrollbar track, visible thumb only */
+.staged-tiles, * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* Keep side deck cards independent of composer height */
+.deck-row,
+.composer-row,
+.deck-grid,
+.input-deck,
+.composer-deck {
+  align-items: flex-start !important;
+}
+
+.deck-card:not(.deck-card--composer),
+.side-card,
+.sheet-card,
+.task-card {
+  align-self: flex-start !important;
+  height: auto !important;
+}

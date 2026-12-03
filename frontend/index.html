@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brillio AI Companion</title>
-  <link rel="stylesheet" href="/css/styles.css?v=17" />
+  <link rel="stylesheet" href="/css/styles.css?v=25" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -159,81 +159,34 @@
     </div>
   </div>
 
-  <script src="/js/app.js?v=17"></script>
-
+  <script src="/js/app.js?v=25"></script>
   <script>
     (function () {
-      function animateDevPanel() {
-        const panel = document.getElementById("devPanel");
-        if (!panel) return;
-        const isOpen = panel.classList.contains("is-open");
-        if (isOpen) {
-          panel.style.display = "flex";
-          panel.classList.remove("is-closing");
-          panel.classList.remove("is-open");
-          void panel.offsetWidth;
-          panel.classList.add("is-open");
-        } else {
-          panel.classList.remove("is-open");
-          panel.classList.add("is-closing");
-          window.clearTimeout(panel._fadeTimer);
-          panel._fadeTimer = window.setTimeout(() => {
-            if (!panel.classList.contains("is-open")) {
-              panel.classList.remove("is-closing");
-              panel.style.display = "none";
+      const TARGETS = [
+        { boxId: "devShowThinking", elId: "thinkingBlock" },
+        { boxId: "devShowReview", elId: "reviewBar" },
+        { boxId: "devShowJson", elId: "rawJsonDetails" },
+      ];
+
+      function syncDevVisibility() {
+        for (const item of TARGETS) {
+          const cb = document.getElementById(item.boxId);
+          const el = document.getElementById(item.elId);
+          if (!cb || !el) continue;
+
+          if (!cb.checked) {
+            el.classList.add("dev-hidden");
+            if (item.elId === "rawJsonDetails") el.removeAttribute("open");
+            el.style.setProperty("display", "none", "important");
+          } else {
+            el.classList.remove("dev-hidden");
+            if (el.style.getPropertyPriority("display") === "important" && el.style.display === "none") {
+              el.style.removeProperty("display");
             }
-          }, 220);
+          }
         }
       }
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const btn = document.getElementById("devNavArrow");
-        if (btn) {
-          btn.addEventListener("click", () => {
-            window.requestAnimationFrame(animateDevPanel);
-          });
-        }
-      });
-    })();
-  </script>
-
-
-  <script>
-    (function () {
-      function syncDevCheckboxes() {
-        const thinkingEl = document.getElementById("thinkingBlock");
-        const reviewEl = document.getElementById("reviewBar");
-        const jsonEl = document.getElementById("rawJsonDetails");
-
-        const showThinking = Boolean(document.getElementById("devShowThinking")?.checked);
-        const showReview = Boolean(document.getElementById("devShowReview")?.checked);
-        const showJson = Boolean(document.getElementById("devShowJson")?.checked);
-
-        if (thinkingEl) {
-          thinkingEl.classList.toggle("dev-hidden", !showThinking);
-        }
-        if (reviewEl) {
-          reviewEl.classList.toggle("dev-hidden", !showReview);
-        }
-        if (jsonEl) {
-          jsonEl.classList.toggle("dev-hidden", !showJson);
-          if (!showJson) jsonEl.removeAttribute("open");
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", () => {
-        for (const id of ["devShowThinking", "devShowReview", "devShowJson"]) {
-          const cb = document.getElementById(id);
-          if (cb) cb.addEventListener("change", () => window.requestAnimationFrame(syncDevCheckboxes));
-        }
-        syncDevCheckboxes();
-      });
-    })();
-  </script>
-
-
-  <script>
-    (function () {
       function syncDevPanelFade() {
         const panel = document.getElementById("devPanel");
         if (!panel) return;
@@ -264,9 +217,19 @@
             window.setTimeout(syncDevPanelFade, 0);
           });
         }
+
+        for (const item of TARGETS) {
+          const cb = document.getElementById(item.boxId);
+          if (cb) {
+            cb.addEventListener("change", syncDevVisibility);
+            cb.addEventListener("input", syncDevVisibility);
+          }
+        }
+        syncDevVisibility();
       });
     })();
   </script>
+
 
 </body>
 </html>
