@@ -42,6 +42,8 @@ not a separate application or product.
 - [x] TG-00.2B Runtime availability verification
 - [x] TG-00.3 Feature branch establishment
 - [ ] TG-01 Reference analysis
+  - [x] TG-01.1 Template specification
+  - [ ] TG-01.2 Panel table analysis
 - [ ] TG-02 Processing instructions
 - [ ] TG-03 Panel table parser
 - [ ] TG-04 Topline template parser
@@ -71,4 +73,3 @@ not a separate application or product.
 - Preserve existing processing capabilities.
 - Coordinate integration with the original developer.
 - Do not merge incomplete features into main.
-
