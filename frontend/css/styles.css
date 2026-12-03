@@ -820,3 +820,9 @@ body {
   background: #6ee7b7;
   color: #064e3b;
 }
+/* Ensure .is-open overrides inline style="display:none;" on #devPanel */
+#devPanel.is-open {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+}

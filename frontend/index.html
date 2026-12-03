@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brillio AI Companion</title>
-  <link rel="stylesheet" href="/css/styles.css?v=7" />
+  <link rel="stylesheet" href="/css/styles.css?v=8" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -13,7 +13,7 @@
         <div class="sidebar-brand-row">
           <h1>Brillio AI</h1>
           <span id="skillBadge" class="badge" style="display:none;">Ready</span>
-          <button id="devNavArrow" type="button" class="dev-toggle-btn" title="Developer Controls">&#9881;</button>
+          <button id="devNavArrow" type="button" class="dev-toggle-btn" title="Developer Controls" onclick="if(typeof toggleDevPanel==='function') toggleDevPanel(); else { const p=document.getElementById('devPanel'); if(p) p.style.display = (p.style.display==='none'||!p.style.display)?'flex':'none'; }">&#9881;</button>
         </div>
         <p class="sidebar-subtitle">DP-SC-001 Showcards &bull; BR-DP-001/002 &bull; Knowledge Base</p>
       </div>
@@ -160,6 +160,6 @@
     </div>
   </div>
 
-  <script src="/js/app.js?v=7"></script>
+  <script src="/js/app.js?v=8"></script>
 </body>
 </html>
