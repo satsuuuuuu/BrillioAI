@@ -51,6 +51,8 @@ not a separate application or product.
   - [x] TG-01.5 Preference mapping
   - [x] TG-01.6 Overall Liking mapping
   - [ ] TG-01.7 Purchase Intention mapping
+    - [x] Numerical source analysis
+    - [ ] Approve missing category and significance destination handling
   - [ ] TG-01.8 Conditional bases and significance
   - [ ] TG-01.9 Generalized specification
   - [ ] TG-01.10 Reference acceptance
