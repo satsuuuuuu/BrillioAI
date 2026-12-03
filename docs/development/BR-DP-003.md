@@ -65,6 +65,17 @@ not a separate application or product.
   - [x] TG-02.6 Draft instruction documentation acceptance
   - Live activation deferred to TG-09.
 - [ ] TG-03 Panel table parser
+  - [x] TG-03.1 Canonical data contracts
+  - [ ] TG-03.2 Workbook input validation
+  - [ ] TG-03.3 QPSMR table boundary discovery
+  - [ ] TG-03.4 Question, panel and product identification
+  - [ ] TG-03.5 Multi-level banner extraction
+  - [ ] TG-03.6 Respondent base extraction
+  - [ ] TG-03.7 Numerical statistical extraction
+  - [ ] TG-03.8 Significance extraction
+  - [ ] TG-03.9 Canonical record deduplication
+  - [ ] TG-03.10 Synthetic fixture and reference testing
+  - [ ] TG-03.11 Parser acceptance and version control
 - [ ] TG-04 Topline template parser
 - [ ] TG-05 Variable mapping engine
 - [ ] TG-06 Excel population engine
