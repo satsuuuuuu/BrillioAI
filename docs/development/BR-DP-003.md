@@ -43,7 +43,9 @@ not a separate application or product.
 - [x] TG-00.3 Feature branch establishment
 - [ ] TG-01 Reference analysis
   - [x] TG-01.1 Template specification
-  - [ ] TG-01.2 Panel table analysis
+  - [x] TG-01.2 Panel table analysis
+  - [ ] TG-01.3 Hedonics mapping
+  - [ ] TG-01.4 Just Right mapping
 - [ ] TG-02 Processing instructions
 - [ ] TG-03 Panel table parser
 - [ ] TG-04 Topline template parser
