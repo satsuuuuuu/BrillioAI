@@ -1,7 +1,7 @@
 from collections.abc import AsyncGenerator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from app.config import settings
+from app.core.config import settings
 
 engine = create_async_engine(
     settings.database_url,

@@ -1,4 +1,4 @@
-from app.services.showcard_engine import execute_showcard_skill
+from app.skills.showcard_engine import execute_showcard_skill
 import os
 import json
 import re
@@ -17,10 +17,10 @@ from app.services.file_reader import (
     format_inspection_for_llm,
     inspect_uploaded_file,
 )
-from app.services.ollama_client import generate_chat_response, get_embedding, stream_chat_response
-from app.services.qpsmr_engine import execute_qpsmr_preparation
-from app.services.topline_engine import execute_topline_reconciliation
-from app.services.zero_skip_engine import (
+from app.ai.ollama_client import generate_chat_response, get_embedding, stream_chat_response
+from app.skills.qpsmr_engine import execute_qpsmr_preparation
+from app.skills.topline_engine import execute_topline_reconciliation
+from app.skills.zero_skip_engine import (
     build_document_manifest,
     iter_zero_skip_map_pass,
     run_zero_skip_on_bytes,

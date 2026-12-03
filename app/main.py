@@ -4,13 +4,13 @@ from fastapi import Depends, FastAPI
 from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.database import AsyncSessionLocal, get_db, init_db
-from app.routers.files import router as files_router
-from app.routers.knowledge import router as knowledge_router
-from app.routers.knowledge import sync_knowledge_base_dir
-from app.routers.system import health_check as system_health_check
-from app.routers.system import router as system_router
-from app.routers.tasks import router as tasks_router
+from app.core.database import AsyncSessionLocal, get_db, init_db
+from app.api.files import router as files_router
+from app.api.knowledge import router as knowledge_router
+from app.api.knowledge import sync_knowledge_base_dir
+from app.api.system import health_check as system_health_check
+from app.api.system import router as system_router
+from app.api.tasks import router as tasks_router
 
 
 @asynccontextmanager

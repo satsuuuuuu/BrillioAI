@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.database import get_db
+from app.core.database import get_db
 from app.services.file_reader import inspect_uploaded_file
 from app.services.task_executor import OUTPUTS_DIR, execute_user_task, execute_user_task_stream
 

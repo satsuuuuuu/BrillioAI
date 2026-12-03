@@ -8,8 +8,8 @@ from pptx import Presentation
 from pypdf import PdfReader
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.database import get_db
-from app.services.ollama_client import get_embedding
+from app.core.database import get_db
+from app.ai.ollama_client import get_embedding
 
 router = APIRouter(prefix="/knowledge", tags=["Knowledge Base"])
 KB_DIR = Path("storage/knowledge_base")
