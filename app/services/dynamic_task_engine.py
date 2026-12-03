@@ -9,7 +9,7 @@ from typing import Any
 
 from docx import Document as DocxDocument
 
-from app.services.ollama_client import generate_chat_response
+from app.ai.ollama_client import generate_chat_response
 
 OUTPUTS_DIR = Path("storage/outputs")
 WORKSPACE_DIR = Path("storage/workspace")

@@ -15,7 +15,7 @@ from docx.oxml.text.paragraph import CT_P
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
-from app.services.ollama_client import generate_chat_with_usage
+from app.ai.ollama_client import generate_chat_with_usage
 
 
 def _add_usage(totals: dict[str, Any], u: dict[str, Any] | None) -> None:

@@ -1,6 +1,6 @@
 import unittest
 
-from app.services.topline_engine import _extract_q_code
+from app.skills.topline_engine import _extract_q_code
 
 
 class ExtractQuestionCodeTests(unittest.TestCase):

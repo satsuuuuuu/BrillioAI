@@ -6,7 +6,7 @@ db_path = Path("app/database.py")
 content = '''from collections.abc import AsyncGenerator
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from app.config import settings
+from app.core.config import settings
 
 engine = create_async_engine(settings.database_url, echo=False, pool_pre_ping=True)
 AsyncSessionLocal = async_sessionmaker(bind=engine, class_=AsyncSession, expire_on_commit=False)
@@ -94,7 +94,7 @@ print("Wrote clean app/database.py")
 
 
 async def run_init() -> None:
-    from app.database import init_db
+    from app.core.database import init_db
     await init_db()
     print("init_db() completed successfully.")
 
