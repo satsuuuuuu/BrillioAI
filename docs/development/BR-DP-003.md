@@ -71,7 +71,7 @@ not a separate application or product.
   - [x] TG-03.4 Question, panel and product identification
   - [x] TG-03.5 Multi-level banner extraction
   - [x] TG-03.6 Respondent base extraction
-  - [ ] TG-03.7 Numerical statistical extraction
+  - [x] TG-03.7 Numerical statistical extraction
   - [ ] TG-03.8 Significance extraction
   - [ ] TG-03.9 Canonical record deduplication
   - [ ] TG-03.10 Synthetic fixture and reference testing
