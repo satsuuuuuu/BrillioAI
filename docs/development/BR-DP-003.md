@@ -56,7 +56,14 @@ not a separate application or product.
   - [x] TG-01.8 Conditional bases and significance
   - [x] TG-01.9 Generalized specification
   - [x] TG-01.10 Reference-design acceptance
-- [ ] TG-02 Processing instructions
+- [x] TG-02 Processing instructions (development baseline)
+  - [x] TG-02.1 Skill identity and trigger instructions
+  - [x] TG-02.2 Operational processing procedure
+  - [x] TG-02.3 Input, output and authorization contracts
+  - [x] TG-02.4 LLM behavior and exception handling
+  - [x] TG-02.5 Instruction routing compatibility review
+  - [x] TG-02.6 Draft instruction documentation acceptance
+  - Live activation deferred to TG-09.
 - [ ] TG-03 Panel table parser
 - [ ] TG-04 Topline template parser
 - [ ] TG-05 Variable mapping engine
