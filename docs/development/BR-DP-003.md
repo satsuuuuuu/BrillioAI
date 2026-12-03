@@ -41,21 +41,21 @@ not a separate application or product.
 - [x] TG-00.2A Python environment setup
 - [x] TG-00.2B Runtime availability verification
 - [x] TG-00.3 Feature branch establishment
-- [ ] TG-01 Reference analysis
+- [x] TG-01 Reference analysis (design baseline)
   - [x] TG-01.1 Template specification
   - [x] TG-01.2 Panel table analysis
   - [x] TG-01.3 Hedonics mapping
-  - [ ] TG-01.4 Just Right mapping
+  - [x] TG-01.4 Just Right mapping specification
     - [x] Numerical source analysis
-    - [ ] Approve nonstandard scale reporting convention
+    - [x] Approve exception handling policy RA-001
   - [x] TG-01.5 Preference mapping
   - [x] TG-01.6 Overall Liking mapping
-  - [ ] TG-01.7 Purchase Intention mapping
+  - [x] TG-01.7 Purchase Intention mapping specification
     - [x] Numerical source analysis
-    - [ ] Approve missing category and significance destination handling
+    - [x] Approve exception handling policies RA-002 and RA-003
   - [x] TG-01.8 Conditional bases and significance
   - [x] TG-01.9 Generalized specification
-  - [ ] TG-01.10 Reference acceptance
+  - [x] TG-01.10 Reference-design acceptance
 - [ ] TG-02 Processing instructions
 - [ ] TG-03 Panel table parser
 - [ ] TG-04 Topline template parser
@@ -65,6 +65,10 @@ not a separate application or product.
 - [ ] TG-08 Quality assurance
 - [ ] TG-09 Application integration
 - [ ] TG-10 Acceptance testing
+  - [ ] Resolve applicable project-specific reporting decisions
+  - [ ] Establish independently approved reference topline
+  - [ ] Validate complete generated workbook against approved reference
+  - [ ] Verify all required statistical and integrity checks
 - [ ] TG-11 Stable release
 
 ## Deferred Integration Requirements

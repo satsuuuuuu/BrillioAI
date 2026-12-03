@@ -115,7 +115,11 @@ TG-P018: Preserve significance marker case and symbols.
 TG-P019: Distinguish blank markers, suppressed results,
 missing values and legitimate numerical zeros.
 
-TG-P020: Require unique source-to-destination mappings.
+TG-P020: Require exactly one eligible canonical
+source record for each required destination.
+
+A verified canonical source may serve multiple
+compatible and independently validated destinations.
 
 TG-P021: Retain source coordinates and destination
 coordinates for all transferred values.
@@ -167,8 +171,14 @@ Preserve marker case and symbols.
 
 Never derive significance from percentage differences.
 
-Do not retain stale destination markers after an
-authorized statistical refresh.
+Report stale destination markers.
+
+Remove or replace a stale marker only when its
+source significance state has been established
+and the change is explicitly authorized.
+
+An absent source marker row alone does not
+authorize removal.
 
 Full significance transfer acceptance is defined
 in the separate significance specification.

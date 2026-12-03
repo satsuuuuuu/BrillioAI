@@ -44,6 +44,18 @@ requirement demonstrates that it is necessary.
 - [BR-DP-003-purchase-intention.md](BR-DP-003-purchase-intention.md)
 - [BR-DP-003-bases-significance.md](BR-DP-003-bases-significance.md)
 
+Additional governing documents:
+
+- [Approved reporting policies](BR-DP-003-reporting-policies.md)
+- [Reference acceptance](BR-DP-003-reference-acceptance.md)
+
+The reference acceptance specification records
+explicitly reconciled requirements and the
+reference-design acceptance boundary.
+
+The approved reporting policies govern exception
+handling and authorization across all mapping types.
+
 The individual specifications remain authoritative
 for their respective statistical and workbook rules.
 
