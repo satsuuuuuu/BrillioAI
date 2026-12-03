@@ -4,128 +4,146 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brillio AI Companion</title>
-  <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/styles.css?v=6" />
 </head>
 <body>
   <div id="app" class="app-shell">
     <aside id="sidebar" class="sidebar">
-      <div class="sidebar-brand">
-        <div class="sidebar-title-row">
+      <div class="sidebar-top">
+        <div class="sidebar-brand-row">
           <h1>Brillio AI</h1>
-          <span id="skillBadge" class="badge">Ready</span>
-          <button id="devNavArrow" type="button" title="Toggle Dev Panel">Dev</button>
+          <span id="skillBadge" class="badge" style="display:none;">Ready</span>
+          <button id="devNavArrow" type="button" class="dev-toggle-btn" title="Developer Controls">&#9881;</button>
         </div>
         <p class="sidebar-subtitle">DP-SC-001 Showcards &bull; BR-DP-001/002 &bull; Knowledge Base</p>
       </div>
 
       <div class="sidebar-spacer"></div>
 
-      <div class="sidebar-footer">
+      <footer class="sidebar-footer">
         <button id="syncKbBtn" type="button" class="sync-kb-btn">Sync Brain (KB)</button>
-        <nav class="sidebar-links" aria-label="Service links">
+        <nav class="sidebar-links" aria-label="API and health links">
           <a href="/docs" target="_blank" rel="noopener">Docs</a>
           <a href="/redoc" target="_blank" rel="noopener">Swagger</a>
           <a href="/health" target="_blank" rel="noopener">Health</a>
         </nav>
-      </div>
+      </footer>
     </aside>
 
-    <div class="main-stage">
-      <section id="outputPanel" class="output-panel">
-        <div class="stream-area is-welcome">
-          <div id="conversationHistory"></div>
+    <main class="workspace">
+      <div class="workspace-inner">
+        <section id="outputPanel" class="output-panel">
+          <div class="stream-area is-welcome">
+            <div id="conversationHistory"></div>
 
-          <div id="thinkingBlock" class="thinking-block">
-            <div id="thinkingStatus">Idle</div>
-            <pre id="thinkingBox"></pre>
+            <div id="userPromptRow" class="user-prompt-preview" style="display:none;">
+              <span class="user-time-tag">User</span>
+              <div class="chat-bubble chat-bubble--user">User Prompt</div>
+            </div>
+
+            <div id="thinkingBlock" class="thinking-block" style="display:none;">
+              <div id="thinkingStatus" class="thinking-label">Brillio AI thinking...</div>
+              <pre id="thinkingBox"></pre>
+            </div>
+
+            <div id="answerContainer" class="answer-container">
+              <div class="ai-label">Brillio AI</div>
+              <div id="answerBox" class="chat-bubble chat-bubble--assistant"></div>
+              <div class="answer-actions">
+                <button id="copyBtn" type="button" class="copy-pill">Copy</button>
+              </div>
+            </div>
+
+            <div id="previewCard" class="preview-card" style="display:none;">
+              <div class="preview-card__head">
+                <span id="previewFileName">File name</span>
+                <div class="preview-card__tools">
+                  <a id="downloadLink" href="#" download aria-label="Download file" title="Download">&#x2913;</a>
+                  <button id="expandPreviewBtn" type="button" onclick="if(typeof openPreviewModal==='function') openPreviewModal()" aria-label="Expand Preview" title="Expand">&#x26F6;</button>
+                </div>
+              </div>
+              <div id="previewStage" class="preview-card__body">File Preview</div>
+            </div>
+
+            <details id="rawJsonDetails" class="raw-json-details" style="display:none;">
+              <summary>Json</summary>
+              <pre id="rawJson"></pre>
+            </details>
           </div>
 
-          <div id="answerContainer" class="answer-container">
-            <div id="answerBox" class="chat-bubble chat-bubble--assistant"></div>
-            <div class="answer-actions">
-              <button id="copyBtn" type="button" class="copy-pill">Copy</button>
-              <a id="downloadLink" href="#" style="display:none;">Download</a>
+          <div class="companion-floating">
+            <img id="companionGif" src="/assets/idle.gif" alt="Brillio AI Companion" />
+          </div>
+
+          <div id="reviewBar" class="review-bar" style="display:none;">
+            <div class="review-bar__top">
+              <span class="review-bar__label">Review Output:</span>
+              <button id="reviewStatus" type="button" class="review-approve-btn" onclick="if(typeof submitTaskReview==='function') submitTaskReview('approved')">Approve</button>
+              <button id="reviewFlagBtn" type="button" class="review-flag-btn" onclick="if(typeof submitTaskReview==='function') submitTaskReview('flagged')">Flag Issue</button>
+            </div>
+            <input id="reviewCommentBox" type="text" class="review-comment-input" placeholder="Comment if any..." />
+          </div>
+        </section>
+
+        <section id="inputPanel" class="bottom-deck">
+          <div class="deck-card deck-card--sheet">
+            <label for="taskSheet" class="deck-card__title">Excel Sheet Name (Optional)</label>
+            <input id="taskSheet" type="text" class="underline-input" placeholder="name..." />
+            <select id="workspaceSelect" class="workspace-select" aria-label="Workspace files">
+              <option value="">Workspace file (optional)</option>
+            </select>
+          </div>
+
+          <div class="deck-card deck-card--composer">
+            <ul id="stagedFilesList" class="staged-tiles"></ul>
+
+            <div class="composer-prompt-wrap">
+              <textarea id="taskPrompt" rows="2" class="composer-textarea" placeholder="Prompt here..."></textarea>
+            </div>
+
+            <div class="composer-toolbar">
+              <input id="taskFilePicker" type="file" multiple style="display:none;" />
+              <button id="addFileBtn" type="button" class="add-file-btn" onclick="document.getElementById('taskFilePicker').click()">
+                <span>Add File</span>
+                <span class="add-file-icon">&#x2295;</span>
+              </button>
+              <span id="fileCountLabel" class="file-status-text">No file selected</span>
+
+              <label class="kb-sop-toggle">
+                <input id="taskUseKb" type="checkbox" />
+                <span>KB SOP</span>
+              </label>
+
+              <div class="dept-group">
+                <span class="dept-caption">Department</span>
+                <select id="taskDept" class="dept-select" aria-label="Department">
+                  <option value="">Data Processing</option>
+                  <option value="dp">Data Processing (DP)</option>
+                  <option value="research">Research</option>
+                  <option value="qc">QC</option>
+                  <option value="it">IT</option>
+                </select>
+              </div>
+
+              <button id="inspectBtn" type="button" class="inspect-btn">Inspect File</button>
+              <button id="runTaskBtn" type="button" class="send-btn" aria-label="Send Task">&#x27A4;</button>
             </div>
           </div>
 
-          <div id="previewCard" class="preview-card" style="display:none;">
-            <div class="preview-card__head">
-              <span id="previewFileName">File name</span>
-              <button id="expandPreviewBtn" type="button" onclick="openPreviewModal()" aria-label="Expand Preview">&#x26F6;</button>
-            </div>
-            <div id="previewStage" class="preview-card__body">File Preview</div>
-          </div>
-
-          <details id="rawJsonDetails" class="raw-json-details">
-            <summary>Json</summary>
-            <pre id="rawJson"></pre>
-          </details>
-        </div>
-
-        <div class="companion-dock">
-          <img id="companionGif" src="/assets/idle.gif" alt="Brillio AI Companion" />
-        </div>
-
-        <div id="reviewBar" class="review-bar">
-          <div class="review-bar__top">
-            <span class="review-bar__label">Review Output:</span>
-            <button id="reviewStatus" type="button" class="review-approve-btn">Approve</button>
-            <button id="reviewFlagBtn" type="button" class="review-flag-btn">Flag Issue</button>
-          </div>
-          <input id="reviewCommentBox" type="text" class="review-comment-input" placeholder="Comment if any..." />
-        </div>
-      </section>
-
-      <section id="inputPanel" class="composer-grid">
-        <div class="sheet-card">
-          <label for="taskSheet">Excel Sheet Name (Optional)</label>
-          <input id="taskSheet" type="text" placeholder="name..." />
-        </div>
-
-        <div class="composer-card">
-          <ul id="stagedFilesList" class="staged-files-list"></ul>
-          <div id="userPromptRow" class="prompt-row">
-            <textarea id="taskPrompt" rows="2" placeholder="Prompt here..."></textarea>
-          </div>
-          <div class="composer-controls">
-            <input id="taskFilePicker" type="file" multiple style="display:none;" />
-            <button id="addFileBtn" type="button" class="add-file-btn" onclick="document.getElementById('taskFilePicker').click()">+ Add File</button>
-            <span id="fileCountLabel" class="file-count-label">0 files</span>
-
-            <label class="kb-checkbox-label">
-              <input id="taskUseKb" type="checkbox" />
-              <span>KB SOP</span>
-            </label>
-
-            <select id="taskDept" class="dept-select" aria-label="Department">
-              <option value="">Data Processing</option>
-              <option value="dp">Data Processing (DP)</option>
-              <option value="research">Research</option>
-              <option value="qc">QC</option>
-              <option value="it">IT</option>
-            </select>
-
-            <select id="workspaceSelect" class="workspace-select" style="display:none;" aria-label="Workspace">
-              <option value="">-- None selected --</option>
-            </select>
-
-            <button id="inspectBtn" type="button" class="inspect-file-btn">Inspect File</button>
-            <button id="runTaskBtn" type="button" class="send-task-btn" aria-label="Run Task">&#x27A4;</button>
-          </div>
-        </div>
-
-        <aside class="execution-card">
-          <div class="execution-card__title">Specific Task Execution</div>
-          <ul id="stepsList" class="steps-list">
-            <li>Task Name</li>
-            <li>Task Name</li>
-            <li>Task Name</li>
-          </ul>
-        </aside>
-      </section>
-    </div>
+          <aside class="deck-card deck-card--tasks">
+            <div class="deck-card__title">Specific Task Execution</div>
+            <ul id="stepsList" class="preset-task-list">
+              <li onclick="if(typeof applyTaskPreset==='function') applyTaskPreset('Generate Showcards using DP-SC-001')">Task Name</li>
+              <li onclick="if(typeof applyTaskPreset==='function') applyTaskPreset('Generate Topline Tables using BR-DP-002')">Task Name</li>
+              <li onclick="if(typeof applyTaskPreset==='function') applyTaskPreset('Audit Questionnaire Data with Zero-Skip Rules')">Task Name</li>
+            </ul>
+          </aside>
+        </section>
+      </div>
+    </main>
 
     <aside id="devPanel" class="dev-panel" style="display:none;">
+      <div class="dev-panel__title">Developer View</div>
       <label><input id="devShowThinking" type="checkbox" checked /> Show Thinking</label>
       <label><input id="devShowReview" type="checkbox" checked /> Show Review</label>
       <label><input id="devShowJson" type="checkbox" checked /> Show Raw JSON</label>
@@ -134,7 +152,7 @@
     <div id="previewModal" class="preview-modal" style="display:none;" onclick="if(event.target===this && typeof closePreviewModal==='function') closePreviewModal()">
       <div class="preview-modal__dialog">
         <div class="preview-modal__head">
-          <span id="modalFileName"></span>
+          <span id="modalFileName">File Preview</span>
           <button type="button" onclick="if(typeof closePreviewModal==='function') closePreviewModal()">Close</button>
         </div>
         <div id="modalStage" class="preview-modal__body"></div>
@@ -142,6 +160,6 @@
     </div>
   </div>
 
-  <script src="/js/app.js?v=4"></script>
+  <script src="/js/app.js?v=6"></script>
 </body>
 </html>
