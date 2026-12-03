@@ -790,3 +790,33 @@ body {
   font-size: 1rem;
   font-weight: 500;
 }
+/* Ensure Developer Toggle is always visible in the sidebar */
+.sidebar-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.dev-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  background: #2f7a5b;
+  border: 1px solid #6ee7b7;
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dev-toggle-btn:hover {
+  background: #6ee7b7;
+  color: #064e3b;
+}
