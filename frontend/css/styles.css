@@ -714,13 +714,7 @@ body {
   cursor: wait;
 }
 
-.dev-panel {
-  width: 230px;
-  background: #f9fafb;
-  border-left: 1px solid #e5e7eb;
-  padding: 16px;
-  font-size: 0.8rem;
-}
+
 
 .dev-panel__title {
   font-weight: 700;
@@ -763,6 +757,20 @@ body {
     width: 100%;
     min-width: 0;
   }
+  .bottom-deck {
+    grid-template-columns: 1fr 1fr;
+  }
+  .deck-card--composer {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .deck-card--sheet,
+  .deck-card--tasks {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
   .bottom-deck {
     grid-template-columns: 1fr;
   }
@@ -821,8 +829,72 @@ body {
   color: #064e3b;
 }
 /* Ensure .is-open overrides inline style="display:none;" on #devPanel */
+/* Fade-in and fade-out animation for developer panel under sidebar logo */
+@keyframes devPanelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes devPanelFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.dev-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(110, 231, 183, 0.25);
+  color: #e5e7eb;
+  font-size: 0.76rem;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dev-panel__title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6ee7b7;
+}
+
+.dev-panel label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #f3f4f6;
+}
+
 #devPanel.is-open {
   display: flex !important;
-  flex-direction: column;
-  gap: 10px;
+  opacity: 1;
+  transform: translateY(0);
+  animation: devPanelFadeIn 0.22s ease forwards;
+}
+
+#devPanel.is-closing {
+  display: flex !important;
+  animation: devPanelFadeOut 0.22s ease forwards;
+}
+/* Force-hide developer-toggled sections when unchecked */
+.dev-hidden {
+  display: none !important;
 }

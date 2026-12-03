@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brillio AI Companion</title>
-  <link rel="stylesheet" href="/css/styles.css?v=8" />
+  <link rel="stylesheet" href="/css/styles.css?v=12" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -17,6 +17,12 @@
         </div>
         <p class="sidebar-subtitle">DP-SC-001 Showcards &bull; BR-DP-001/002 &bull; Knowledge Base</p>
       </div>
+      <aside id="devPanel" class="dev-panel" aria-label="Developer Controls">
+        <div class="dev-panel__title">Developer View</div>
+        <label><input id="devShowThinking" type="checkbox" checked /> Show Thinking</label>
+        <label><input id="devShowReview" type="checkbox" checked /> Show Review</label>
+        <label><input id="devShowJson" type="checkbox" checked /> Show Raw JSON</label>
+      </aside>
 
       <div class="sidebar-spacer"></div>
 
@@ -142,13 +148,6 @@
       </div>
     </main>
 
-    <aside id="devPanel" class="dev-panel" style="display:none;">
-      <div class="dev-panel__title">Developer View</div>
-      <label><input id="devShowThinking" type="checkbox" checked /> Show Thinking</label>
-      <label><input id="devShowReview" type="checkbox" checked /> Show Review</label>
-      <label><input id="devShowJson" type="checkbox" checked /> Show Raw JSON</label>
-    </aside>
-
     <div id="previewModal" class="preview-modal" style="display:none;" onclick="if(event.target===this && typeof closePreviewModal==='function') closePreviewModal()">
       <div class="preview-modal__dialog">
         <div class="preview-modal__head">
@@ -160,6 +159,77 @@
     </div>
   </div>
 
-  <script src="/js/app.js?v=8"></script>
+  <script src="/js/app.js?v=12"></script>
+
+  <script>
+    (function () {
+      function animateDevPanel() {
+        const panel = document.getElementById("devPanel");
+        if (!panel) return;
+        const isOpen = panel.classList.contains("is-open");
+        if (isOpen) {
+          panel.style.display = "flex";
+          panel.classList.remove("is-closing");
+          panel.classList.remove("is-open");
+          void panel.offsetWidth;
+          panel.classList.add("is-open");
+        } else {
+          panel.classList.remove("is-open");
+          panel.classList.add("is-closing");
+          window.clearTimeout(panel._fadeTimer);
+          panel._fadeTimer = window.setTimeout(() => {
+            if (!panel.classList.contains("is-open")) {
+              panel.classList.remove("is-closing");
+              panel.style.display = "none";
+            }
+          }, 220);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("devNavArrow");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            window.requestAnimationFrame(animateDevPanel);
+          });
+        }
+      });
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      function syncDevCheckboxes() {
+        const thinkingEl = document.getElementById("thinkingBlock");
+        const reviewEl = document.getElementById("reviewBar");
+        const jsonEl = document.getElementById("rawJsonDetails");
+
+        const showThinking = Boolean(document.getElementById("devShowThinking")?.checked);
+        const showReview = Boolean(document.getElementById("devShowReview")?.checked);
+        const showJson = Boolean(document.getElementById("devShowJson")?.checked);
+
+        if (thinkingEl) {
+          thinkingEl.classList.toggle("dev-hidden", !showThinking);
+        }
+        if (reviewEl) {
+          reviewEl.classList.toggle("dev-hidden", !showReview);
+        }
+        if (jsonEl) {
+          jsonEl.classList.toggle("dev-hidden", !showJson);
+          if (!showJson) jsonEl.removeAttribute("open");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        for (const id of ["devShowThinking", "devShowReview", "devShowJson"]) {
+          const cb = document.getElementById(id);
+          if (cb) cb.addEventListener("change", () => window.requestAnimationFrame(syncDevCheckboxes));
+        }
+        syncDevCheckboxes();
+      });
+    })();
+  </script>
+
 </body>
 </html>
