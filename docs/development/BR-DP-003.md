@@ -46,6 +46,14 @@ not a separate application or product.
   - [x] TG-01.2 Panel table analysis
   - [x] TG-01.3 Hedonics mapping
   - [ ] TG-01.4 Just Right mapping
+    - [x] Numerical source analysis
+    - [ ] Approve nonstandard scale reporting convention
+  - [ ] TG-01.5 Preference mapping
+  - [ ] TG-01.6 Overall Liking mapping
+  - [ ] TG-01.7 Purchase Intention mapping
+  - [ ] TG-01.8 Conditional bases and significance
+  - [ ] TG-01.9 Generalized specification
+  - [ ] TG-01.10 Reference acceptance
 - [ ] TG-02 Processing instructions
 - [ ] TG-03 Panel table parser
 - [ ] TG-04 Topline template parser
