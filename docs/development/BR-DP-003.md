@@ -77,6 +77,17 @@ not a separate application or product.
   - [x] TG-03.10 Synthetic fixture and reference testing
   - [x] TG-03.11 Parser acceptance and version control
 - [ ] TG-04 Topline template parser
+  - [x] TG-04.1 Canonical destination data contracts
+  - [ ] TG-04.2 Template workbook inspection
+  - [ ] TG-04.3 Worksheet and section identification
+  - [ ] TG-04.4 Question and variable identification
+  - [ ] TG-04.5 Panel and product header extraction
+  - [ ] TG-04.6 Metric and response label extraction
+  - [ ] TG-04.7 Destination cell identification
+  - [ ] TG-04.8 Existing values and formula protection
+  - [ ] TG-04.9 Significance and formatting inventory
+  - [ ] TG-04.10 Integrated template parser and reference testing
+  - [ ] TG-04.11 Template parser acceptance
 - [ ] TG-05 Variable mapping engine
 - [ ] TG-06 Excel population engine
 - [ ] TG-07 Formatting preservation
