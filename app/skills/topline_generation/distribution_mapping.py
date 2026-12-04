@@ -116,6 +116,19 @@ def assess_distributions(template_item: WorkbookInput, template: TemplateParseRe
         panel_items: tuple[WorkbookInput, ...], batch: PanelBatchResult,
         limits: InputLimits = DEFAULT_LIMITS) -> DistributionMapping:
     pop = assess_population_equivalence(template_item,template,panel_items,batch,limits=limits)
+    result = _assess_with_population(template,pop)
+    manifest=template.manifest
+    if manifest is None: raise ValueError("TEMPLATE_EVIDENCE_MISSING")
+    verify_fingerprint(template_item,manifest,limits)
+    for item,p in zip(panel_items,batch.panels):
+        if p.manifest is None: raise ValueError('PANEL_EVIDENCE_MISSING')
+        verify_fingerprint(item,p.manifest,limits)
+    return result
+
+
+def _assess_with_population(template: TemplateParseResult, pop: PopulationEquivalence) -> DistributionMapping:
+    """Internal path: only use a verified population from the current execution."""
+    if pop.identity.template is not template: raise ValueError("POPULATION_TEMPLATE_BINDING_CONFLICT")
     manifest, inventory = template.manifest, template.inventory
     if manifest is None or inventory is None: raise ValueError('TEMPLATE_EVIDENCE_MISSING')
     index = pop.identity.source_index
@@ -151,8 +164,4 @@ def assess_distributions(template_item: WorkbookInput, template: TemplateParseRe
     outcomes = [DistributionAssessment(a.destination_id,a.section,a.request,a.population,a.groups,
                  (*a.diagnostics,'DISTRIBUTION_SOURCE_RESPONSE_OMISSION_REVIEW') if (a.request.section_id,a.request.column) in omitted_columns else a.diagnostics) for a in outcomes]
     if len({a.destination_id for a in outcomes}) != len(targets): raise ValueError('DISTRIBUTION_DESTINATION_COVERAGE')
-    verify_fingerprint(template_item,manifest,limits)
-    for item,p in zip(panel_items,batch.panels):
-        if p.manifest is None: raise ValueError('PANEL_EVIDENCE_MISSING')
-        verify_fingerprint(item,p.manifest,limits)
     return DistributionMapping(pop,tuple(outcomes),tuple(omissions[k] for k in sorted(omissions)))

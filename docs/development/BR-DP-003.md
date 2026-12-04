@@ -99,7 +99,7 @@ not a separate application or product.
   - [x] TG-05.8 Numerical unit and precision resolution
   - [x] TG-05.9 Significance and comparison mapping
   - [x] TG-05.10 Conflict, ambiguity and omission reconciliation
-  - [ ] TG-05.11 Integrated mapping engine and reference testing
+  - [x] TG-05.11 Integrated mapping engine and reference testing
   - [ ] TG-05.12 Formal mapping engine acceptance
 - [ ] TG-06 Excel population engine
 - [ ] TG-07 Formatting preservation

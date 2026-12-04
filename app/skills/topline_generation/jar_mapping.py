@@ -164,6 +164,20 @@ def assess_jar(template_item: WorkbookInput, template: TemplateParseResult,
         panel_items: tuple[WorkbookInput,...], batch: PanelBatchResult,
         claims: tuple[JarGroupClaim,...]=(), limits: InputLimits=DEFAULT_LIMITS) -> JarMapping:
     pop=assess_population_equivalence(template_item,template,panel_items,batch,limits=limits)
+    result = _assess_with_population(template,pop,claims)
+    manifest=template.manifest
+    if manifest is None: raise ValueError("TEMPLATE_EVIDENCE_MISSING")
+    verify_fingerprint(template_item,manifest,limits)
+    for item,p in zip(panel_items,batch.panels):
+        if p.manifest is None: raise ValueError('PANEL_MANIFEST_MISSING')
+        verify_fingerprint(item,p.manifest,limits)
+    return result
+
+
+def _assess_with_population(template: TemplateParseResult, pop: PopulationEquivalence,
+        claims: tuple[JarGroupClaim,...]=()) -> JarMapping:
+    """Internal path: only use a verified population from the current execution."""
+    if pop.identity.template is not template: raise ValueError("POPULATION_TEMPLATE_BINDING_CONFLICT")
     manifest,inventory=template.manifest,template.inventory
     if manifest is None or inventory is None: raise ValueError('TEMPLATE_EVIDENCE_MISSING')
     index=pop.identity.source_index; stats=defaultdict(list)
@@ -194,8 +208,4 @@ def assess_jar(template_item: WorkbookInput, template: TemplateParseResult,
         if not groups: diagnostics.append('NO_POPULATION_CANDIDATES')
         diagnostics.append('DESTINATION_STORAGE_UNIT_REQUIRED')
         outcomes.append(JarAssessment(d.record.destination_id,role,a,req.raw_metric_label,req.printed_code_tokens,tuple(groups),tuple(dict.fromkeys(diagnostics))))
-    verify_fingerprint(template_item,manifest,limits)
-    for item,p in zip(panel_items,batch.panels):
-        if p.manifest is None: raise ValueError('PANEL_MANIFEST_MISSING')
-        verify_fingerprint(item,p.manifest,limits)
     return JarMapping(pop,tuple(outcomes))

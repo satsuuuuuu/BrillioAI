@@ -182,6 +182,20 @@ def assess_hedonics(template_item: WorkbookInput, template: TemplateParseResult,
         claims: tuple[HedonicScaleClaim,...]=(), limits: InputLimits=DEFAULT_LIMITS) -> HedonicMapping:
     """Assess numerical Hedonics scores only; retain base and marker inventories upstream."""
     pop=assess_population_equivalence(template_item,template,panel_items,batch,limits=limits)
+    result = _assess_with_population(template,pop,claims)
+    manifest=template.manifest
+    if manifest is None: raise ValueError("TEMPLATE_EVIDENCE_MISSING")
+    verify_fingerprint(template_item,manifest,limits)
+    for item,p in zip(panel_items,batch.panels):
+        if p.manifest is None: raise ValueError('PANEL_MANIFEST_MISSING')
+        verify_fingerprint(item,p.manifest,limits)
+    return result
+
+
+def _assess_with_population(template: TemplateParseResult, pop: PopulationEquivalence,
+        claims: tuple[HedonicScaleClaim,...]=()) -> HedonicMapping:
+    """Internal path: only use a verified population from the current execution."""
+    if pop.identity.template is not template: raise ValueError("POPULATION_TEMPLATE_BINDING_CONFLICT")
     manifest,inventory=template.manifest,template.inventory
     if manifest is None or inventory is None: raise ValueError('TEMPLATE_EVIDENCE_MISSING')
     index=pop.identity.source_index
@@ -214,8 +228,4 @@ def assess_hedonics(template_item: WorkbookInput, template: TemplateParseResult,
         if not groups: diagnostics.append('NO_POPULATION_CANDIDATES')
         diagnostics.append('DESTINATION_STORAGE_UNIT_REQUIRED')
         outcomes.append(HedonicAssessment(d.record.destination_id,role,a,tuple(groups),tuple(dict.fromkeys(diagnostics))))
-    verify_fingerprint(template_item,manifest,limits)
-    for item,p in zip(panel_items,batch.panels):
-        if p.manifest is None: raise ValueError('PANEL_MANIFEST_MISSING')
-        verify_fingerprint(item,p.manifest,limits)
     return HedonicMapping(pop,tuple(outcomes))
