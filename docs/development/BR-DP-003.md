@@ -91,7 +91,7 @@ not a separate application or product.
 - [ ] TG-05 Variable mapping engine
   - [x] TG-05.1 Canonical mapping contracts and acceptance requirements
   - [x] TG-05.2 Source identifier hardening and catalog indexing
-  - [ ] TG-05.3 Project, panel and product equivalence
+  - [x] TG-05.3 Project, panel and product equivalence
   - [ ] TG-05.4 Banner, condition and respondent base matching
   - [ ] TG-05.5 Hedonics metric and scale mapping
   - [ ] TG-05.6 Just Right response group mapping
