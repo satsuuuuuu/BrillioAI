@@ -170,14 +170,8 @@ def _verify_cell(wb,entry,expected,*,after=False):
         raise ValueError('NUMERIC_ROUNDTRIP_CONFLICT' if after else 'NUMERIC_ORIGINAL_VALUE_CONFLICT')
 
 
-def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: PopulationPlan, expected_plan_digest: str) -> NumericalStage:
-    """Stage numerical proposals from an already verified, trusted preview.
-
-    This is a private test primitive, NOT a final authorization verifier. A
-    matching digest is not a signature. Does not trust a plan from a caller
-    outside the backend. No paths or ledger are accepted. All-or-nothing bytes
-    returned only after independent reader and package checks.
-    """
+def _validated_preview(source: bytes, execution: MappingExecution, plan: PopulationPlan, expected_plan_digest: str, *, allow_markers=False):
+    """Shared trusted-preview checks; never a production authorization gate."""
     if (not isinstance(plan,PopulationPlan) or plan.authorization_state is not AuthorizationState.VERIFIED_SCOPE
             or plan.grant is None or plan.mode not in (ProcessingMode.FILL_BLANKS,ProcessingMode.REFRESH_VALUES)):
         raise ValueError('NUMERIC_VERIFIED_PREVIEW_REQUIRED')
@@ -194,7 +188,7 @@ def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: Pop
             or plan.response_omissions!=r.response_omissions or plan.absent_slots!=r.absent_slots or plan.ambiguous_slots!=r.ambiguous_slots):
         raise ValueError('NUMERIC_PLAN_EVIDENCE_CONFLICT')
     entries={e.destination_id:e for e in plan.entries};ops={o.destination_id:o for o in scope.operations}
-    if (len(entries)!=len(plan.entries) or set(entries)!=set(ev.records)
+    if (len(entries)!=len(plan.entries) or len(ops)!=len(scope.operations) or set(entries)!=set(ev.records)
             or {e.destination_id for e in plan.entries if e.operation is not None}!=set(ops)):
         raise ValueError('NUMERIC_SCOPE_COVERAGE_CONFLICT')
     work=[]; locations=set()
@@ -208,12 +202,17 @@ def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: Pop
                 raise ValueError('NUMERIC_SCOPE_COVERAGE_CONFLICT')
             continue
         o=ops[e.destination_id];a=e.approval
-        if d.value_kind is not ValueKind.NUMERIC: raise ValueError('NUMERIC_ONLY_SCOPE_REQUIRED')
+        if d.value_kind is not ValueKind.NUMERIC and not allow_markers: raise ValueError('NUMERIC_ONLY_SCOPE_REQUIRED')
         if (e.operation!=o or a is None or e.resolved_status is not MappingStatus.MATCHED
                 or a.selection.destination_id!=e.destination_id or a.selection.source!=o.source
                 or a.approval_digest!=o.approval_digest or a.selection.evidence_digest!=o.evidence_digest
                 or o.snapshot_digest!=_digest(c) or o.source not in ev.records[e.destination_id].sources):
             raise ValueError('NUMERIC_OPERATION_CONFLICT')
+        if d.value_kind is ValueKind.SIGNIFICANCE:
+            from .significance_population import _marker_token
+            work.append((e,_marker_token(ev,e,ops,entries,plan)))
+            continue
+        if d.value_kind is not ValueKind.NUMERIC: raise ValueError('NUMERIC_ONLY_SCOPE_REQUIRED')
         n=ev.numbers.get((e.destination_id,o.source.key));v=e.proposed_value
         if (n is None or n.destination!=d or n.source!=o.source or n.compatibility is not ValidationState.PASS
                 or n.claim is None or n.preview!=v or type(v) is not Decimal
@@ -233,6 +232,18 @@ def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: Pop
         token=_number_token(v)
         work.append((e,token))
     if not work: raise ValueError('NUMERIC_EMPTY_SCOPE')
+    return work
+
+
+def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: PopulationPlan, expected_plan_digest: str) -> NumericalStage:
+    """Stage numerical proposals from an already verified, trusted preview.
+
+    This is a private test primitive, NOT a final authorization verifier. A
+    matching digest is not a signature. Does not trust a plan from a caller
+    outside the backend. No paths or ledger are accepted. All-or-nothing bytes
+    returned only after independent reader and package checks.
+    """
+    work=_validated_preview(source,execution,plan,expected_plan_digest)
     before=_parts(source); paths=_sheet_paths(before); after=dict(before); records=[]
     from .formula_protection import _guard_targets, _audit_exact_preservation
     _guard_targets(before,paths,tuple((e.destination.cell.location.worksheet,e.destination.cell.location.coordinate) for e,_ in work))

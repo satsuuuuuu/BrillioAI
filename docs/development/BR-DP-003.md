@@ -108,7 +108,7 @@ not a separate application or product.
   - [x] TG-06.4 Population planning and dry-run preview
   - [x] TG-06.5 Controlled numerical cell population
   - [x] TG-06.6 Existing values and formula protection
-  - [ ] TG-06.7 Significance marker population
+  - [x] TG-06.7 Significance marker population
   - [ ] TG-06.8 Output isolation and transactional file handling
   - [ ] TG-06.9 Cell-level population audit trail
   - [ ] TG-06.10 Integrated population engine and reference testing
