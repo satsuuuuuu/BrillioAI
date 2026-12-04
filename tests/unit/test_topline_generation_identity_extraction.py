@@ -86,6 +86,19 @@ class IdentityExtractionTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertIsNone(question_identifier(title))
 
+    def test_consumed_dot_cannot_truncate_decimal(self):
+        for title in ("Q33. 1 LIKING", "q45.2. 3 Label", "Q33.\t1 Label", "S8-S9. 1 Label", "P1. 2 Preference", "Q1 & Q2 Label", "Q1 + Q2 Label"):
+            with self.subTest(title=title):
+                self.assertIsNone(question_identifier(title))
+        self.assertEqual(question_identifier("Q33.1. LIKING"), "Q33.1")
+        self.assertEqual(question_identifier("Q001.02 Label"), "Q001.02")
+
+    def test_spaced_decimal_blocks_identity_extraction(self):
+        self.wb["Contents"]["D3"] = "Q33. 1 Synthetic"
+        for name in SHEETS:
+            self.wb[name]["B4"] = "Q33. 1 Synthetic"
+        self.assert_review("UNRESOLVED_QUESTION")
+
     def test_missing_question_review(self):
         self.wb["Contents"]["D3"] = "Unknown variable"
         for name in SHEETS:

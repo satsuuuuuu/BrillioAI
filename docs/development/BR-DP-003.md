@@ -90,7 +90,7 @@ not a separate application or product.
   - [x] TG-04.11 Template parser acceptance
 - [ ] TG-05 Variable mapping engine
   - [x] TG-05.1 Canonical mapping contracts and acceptance requirements
-  - [ ] TG-05.2 Source identifier hardening and catalog indexing
+  - [x] TG-05.2 Source identifier hardening and catalog indexing
   - [ ] TG-05.3 Project, panel and product equivalence
   - [ ] TG-05.4 Banner, condition and respondent base matching
   - [ ] TG-05.5 Hedonics metric and scale mapping

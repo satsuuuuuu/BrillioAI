@@ -91,6 +91,12 @@ def question_identifier(title: str) -> str | None:
     match = _QUESTION.match(raw)
     if not match or re.match(r"\s*(?:\.\s*[0-9]|[-/]\s*[QPSF][0-9])", raw[match.end():], re.I):
         return None  # An unsupported spaced subcode/compound must not be truncated.
+    # A consumed separator dot followed by a digit may be a malformed
+    # decimal subcode (Q33. 1). Never reduce that title to its parent code.
+    if raw[match.end()-1:match.end()] == "." and re.match(r"\s*[0-9]", raw[match.end():]):
+        return None
+    if re.match(r"\s*[&+,;]\s*[QPSF][0-9]", raw[match.end():], re.I | re.ASCII):
+        return None
     return re.sub(r"\s+", "", match[1]).upper()
 
 
