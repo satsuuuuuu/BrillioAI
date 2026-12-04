@@ -76,7 +76,7 @@ not a separate application or product.
   - [x] TG-03.9 Canonical record deduplication
   - [x] TG-03.10 Synthetic fixture and reference testing
   - [x] TG-03.11 Parser acceptance and version control
-- [ ] TG-04 Topline template parser
+- [x] TG-04 Topline template parser
   - [x] TG-04.1 Canonical destination data contracts
   - [x] TG-04.2 Template workbook inspection
   - [x] TG-04.3 Worksheet and section identification
@@ -87,7 +87,7 @@ not a separate application or product.
   - [x] TG-04.8 Existing values and formula protection
   - [x] TG-04.9 Significance and formatting inventory
   - [x] TG-04.10 Integrated template parser and reference testing
-  - [ ] TG-04.11 Template parser acceptance
+  - [x] TG-04.11 Template parser acceptance
 - [ ] TG-05 Variable mapping engine
 - [ ] TG-06 Excel population engine
 - [ ] TG-07 Formatting preservation
