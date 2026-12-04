@@ -95,7 +95,7 @@ not a separate application or product.
   - [x] TG-05.4 Banner, condition and respondent base matching
   - [x] TG-05.5 Hedonics metric and scale mapping
   - [x] TG-05.6 Just Right response group mapping
-  - [ ] TG-05.7 Preference, Overall Liking and Purchase Intention mapping
+  - [x] TG-05.7 Preference, Overall Liking and Purchase Intention mapping
   - [ ] TG-05.8 Numerical unit and precision resolution
   - [ ] TG-05.9 Significance and comparison mapping
   - [ ] TG-05.10 Conflict, ambiguity and omission reconciliation
