@@ -89,6 +89,18 @@ not a separate application or product.
   - [x] TG-04.10 Integrated template parser and reference testing
   - [x] TG-04.11 Template parser acceptance
 - [ ] TG-05 Variable mapping engine
+  - [x] TG-05.1 Canonical mapping contracts and acceptance requirements
+  - [ ] TG-05.2 Source identifier hardening and catalog indexing
+  - [ ] TG-05.3 Project, panel and product equivalence
+  - [ ] TG-05.4 Banner, condition and respondent base matching
+  - [ ] TG-05.5 Hedonics metric and scale mapping
+  - [ ] TG-05.6 Just Right response group mapping
+  - [ ] TG-05.7 Preference, Overall Liking and Purchase Intention mapping
+  - [ ] TG-05.8 Numerical unit and precision resolution
+  - [ ] TG-05.9 Significance and comparison mapping
+  - [ ] TG-05.10 Conflict, ambiguity and omission reconciliation
+  - [ ] TG-05.11 Integrated mapping engine and reference testing
+  - [ ] TG-05.12 Formal mapping engine acceptance
 - [ ] TG-06 Excel population engine
 - [ ] TG-07 Formatting preservation
 - [ ] TG-08 Quality assurance
