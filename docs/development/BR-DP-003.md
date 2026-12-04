@@ -115,7 +115,16 @@ not a separate application or product.
       Windows reparse-point coverage requires further verification
       before production activation.
   - [x] TG-06.9 Cell-level population audit trail
-  - [ ] TG-06.10 Integrated population engine and reference testing
+  - [x] TG-06.10 Integrated population engine and reference testing
+    - Version 2 functional and storage acceptance PASS.
+    - Windows regression: 1117 passed, 1 platform-specific
+      symbolic-link test skipped, 0 failures.
+    - Reference manifest size reduction: 92.86 percent.
+    - Exact evidence reconstruction: PASS across all modes.
+    - Average original audit duration: 20.347 seconds.
+    - Average integrated audit duration: 22.443 seconds.
+    - Processing duration reduction target not achieved.
+  - [ ] TG-06.10A Population performance profiling and optimization
   - [ ] TG-06.11 Formal population engine acceptance
 - [ ] TG-07 Formatting preservation
 - [ ] TG-08 Quality assurance
