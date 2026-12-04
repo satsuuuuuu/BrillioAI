@@ -109,7 +109,11 @@ not a separate application or product.
   - [x] TG-06.5 Controlled numerical cell population
   - [x] TG-06.6 Existing values and formula protection
   - [x] TG-06.7 Significance marker population
-  - [ ] TG-06.8 Output isolation and transactional file handling
+  - [x] TG-06.8 Output isolation and transactional file handling
+    - Windows acceptance: 1075 tests passed, 1 platform-specific
+      symbolic-link test skipped, 0 failures. Reference validation PASS.
+      Windows reparse-point coverage requires further verification
+      before production activation.
   - [ ] TG-06.9 Cell-level population audit trail
   - [ ] TG-06.10 Integrated population engine and reference testing
   - [ ] TG-06.11 Formal population engine acceptance
