@@ -114,7 +114,7 @@ not a separate application or product.
       symbolic-link test skipped, 0 failures. Reference validation PASS.
       Windows reparse-point coverage requires further verification
       before production activation.
-  - [ ] TG-06.9 Cell-level population audit trail
+  - [x] TG-06.9 Cell-level population audit trail
   - [ ] TG-06.10 Integrated population engine and reference testing
   - [ ] TG-06.11 Formal population engine acceptance
 - [ ] TG-07 Formatting preservation
