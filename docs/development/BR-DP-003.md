@@ -84,7 +84,7 @@ not a separate application or product.
   - [x] TG-04.5 Panel and product header extraction
   - [x] TG-04.6 Metric and response label extraction
   - [x] TG-04.7 Destination cell identification
-  - [ ] TG-04.8 Existing values and formula protection
+  - [x] TG-04.8 Existing values and formula protection
   - [ ] TG-04.9 Significance and formatting inventory
   - [ ] TG-04.10 Integrated template parser and reference testing
   - [ ] TG-04.11 Template parser acceptance
