@@ -1,6 +1,7 @@
 """TG-06.3 authorization scope and single-use reservation integration tests."""
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from decimal import Decimal
 import hmac
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -38,8 +39,23 @@ class ExecutionAuthorizationTests(TestCase):
         units=tuple(UnitClaim(n.destination.workbook_sha256,n.destination.destination_id,n.source,Unit.PERCENT,Unit.PERCENT,('synthetic unit evidence',)) for n in r.numerical if n.destination.metric is Metric.PERCENTAGE)
         cls.execution=map_workbooks(cls.item,cls.panels,MappingClaims(units=units));r=cls.execution.result;assert r is not None
         ns=[n for n in r.numerical if n.destination.metric is Metric.PERCENTAGE and n.compatibility is PASS]
-        cls.blank=next(fixtures.selection(cls.execution,n.destination.destination_id,n.source) for n in ns if n.destination.cell.state is CellState.BLANK)
-        cls.occupied=next(fixtures.selection(cls.execution,n.destination.destination_id,n.source) for n in ns if n.destination.cell.state is CellState.NUMBER)
+        # Canonical destination IDs include the workbook fingerprint; their sort
+        # order can change when a fresh synthetic XLSX is saved. Select by
+        # physical coordinates, not the first occupied candidate (which may
+        # already equal the source, particularly zero-valued percentages).
+        def exact_candidate(coordinate):
+            matches=[n for n in ns if n.destination.cell.location.worksheet=='Report 1'
+                and n.destination.cell.location.coordinate==coordinate]
+            if len(matches)!=1:
+                raise AssertionError(f'Expected one synthetic candidate for {coordinate}')
+            return matches[0]
+        blank=exact_candidate('C11'); occupied=exact_candidate('D11')
+        if (blank.destination.cell.state is not CellState.BLANK or blank.preview!=Decimal('31.25')
+                or occupied.destination.cell.state is not CellState.NUMBER
+                or occupied.destination.cell.number!=Decimal('0') or occupied.preview!=Decimal('41.25')):
+            raise AssertionError('Synthetic fill/replacement preconditions changed')
+        cls.blank=fixtures.selection(cls.execution,blank.destination.destination_id,blank.source)
+        cls.occupied=fixtures.selection(cls.execution,occupied.destination.destination_id,occupied.source)
         cls.batch=fixtures.make_batch(cls.execution,(cls.blank,cls.occupied));cls.reviewers={'synthetic-reviewer':fixtures.KEY}
         cls.fill_scope=prepare_execution_scope(cls.item,cls.panels,cls.execution,(cls.batch,),FILL,(cls.blank.destination_id,),trusted_reviewer_keys=cls.reviewers,now=NOW)
         cls.refresh_scope=prepare_execution_scope(cls.item,cls.panels,cls.execution,(cls.batch,),REFRESH,(cls.blank.destination_id,cls.occupied.destination_id),trusted_reviewer_keys=cls.reviewers,now=NOW)

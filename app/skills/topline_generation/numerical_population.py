@@ -234,6 +234,8 @@ def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: Pop
         work.append((e,token))
     if not work: raise ValueError('NUMERIC_EMPTY_SCOPE')
     before=_parts(source); paths=_sheet_paths(before); after=dict(before); records=[]
+    from .formula_protection import _guard_targets, _audit_exact_preservation
+    _guard_targets(before,paths,tuple((e.destination.cell.location.worksheet,e.destination.cell.location.coordinate) for e,_ in work))
     wb=load_workbook(BytesIO(source),data_only=False,keep_links=False)
     try:
         for e,token in work:
@@ -256,6 +258,7 @@ def _stage_numeric_preview(source: bytes, execution: MappingExecution, plan: Pop
     actual=_parts(staged)
     if actual!=after: raise ValueError('NUMERIC_PACKAGE_VERIFICATION_FAILED')
     _audit_changes(before,actual,paths,records)
+    _audit_exact_preservation(before,actual,paths,records)
     reopened=load_workbook(BytesIO(staged),data_only=False,keep_links=False)
     try:
         if tuple(reopened.sheetnames)!=tuple(paths): raise ValueError('NUMERIC_SHEET_CONFLICT')

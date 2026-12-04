@@ -56,7 +56,24 @@ class NumericalPopulationTests(TestCase):
         p=self.plan(self.fill_grant);s=self.stage(p);self.assertEqual(len(s.records),1);e=next(e for e in p.entries if e.destination_id==self.blank.destination_id)
         self.assertEqual(s.records[0].value,e.proposed_value);self.assertIsNone(s.records[0].before);self.assertEqual(s.plan_digest,p.digest);self.assertFalse(s.write_authorized)
     def test_refresh_exact(self):
-        p=self.plan(self.refresh_grant,auth.REFRESH);s=self.stage(p);self.assertEqual(len(s.records),p.proposed_change_count);self.assertTrue(any(r.before is not None for r in s.records))
+        p=self.plan(self.refresh_grant,auth.REFRESH)
+        scoped={e.destination.cell.location.coordinate:e for e in p.entries if e.operation is not None}
+        self.assertEqual(set(scoped),{'C11','D11'})
+        self.assertIs(scoped['C11'].action,PlanAction.PROPOSED_FILL)
+        self.assertIs(scoped['D11'].action,PlanAction.PROPOSED_REPLACEMENT)
+        self.assertEqual(scoped['D11'].destination.cell.number,Decimal('0'))
+        self.assertEqual(scoped['D11'].proposed_value,Decimal('41.25'))
+        s=self.stage(p);self.assertEqual(p.proposed_change_count,2);self.assertEqual(len(s.records),2)
+        records={r.coordinate:r for r in s.records}
+        self.assertEqual(set(records),{'C11','D11'})
+        self.assertIsNone(records['C11'].before);self.assertEqual(records['C11'].value,Decimal('31.25'))
+        self.assertEqual(Decimal(records['D11'].before),Decimal('0'))
+        self.assertEqual(records['D11'].value,Decimal('41.25'))
+        self.assertTrue(all(r.worksheet=='Report 1' for r in s.records))
+        w=load_workbook(BytesIO(s.staged_bytes));self.addCleanup(w.close)
+        self.assertEqual(w['Report 1']['C11'].value,31.25)
+        self.assertEqual(w['Report 1']['D11'].value,41.25)
+        self.assertFalse(s.write_authorized)
     def test_roundtrip_percentage_proportion_zero_and_noop(self):
         p=self.plan(self.grant2,auth.REFRESH,second=True);s=self.stage(p,second=True)
         self.assertEqual({r.coordinate:r.value for r in s.records},{'C11':Decimal('0.3125'),'C13':Decimal('0')})
