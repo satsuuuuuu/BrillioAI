@@ -102,6 +102,17 @@ not a separate application or product.
   - [x] TG-05.11 Integrated mapping engine and reference testing
   - [x] TG-05.12 Formal mapping engine acceptance
 - [ ] TG-06 Excel population engine
+  - [x] TG-06.1 Population contracts and execution policies
+  - [ ] TG-06.2 Statistical equivalence and approval resolution
+  - [ ] TG-06.3 Fingerprint-bound execution authorization
+  - [ ] TG-06.4 Population planning and dry-run preview
+  - [ ] TG-06.5 Controlled numerical cell population
+  - [ ] TG-06.6 Existing values and formula protection
+  - [ ] TG-06.7 Significance marker population
+  - [ ] TG-06.8 Output isolation and transactional file handling
+  - [ ] TG-06.9 Cell-level population audit trail
+  - [ ] TG-06.10 Integrated population engine and reference testing
+  - [ ] TG-06.11 Formal population engine acceptance
 - [ ] TG-07 Formatting preservation
 - [ ] TG-08 Quality assurance
 - [ ] TG-09 Application integration
