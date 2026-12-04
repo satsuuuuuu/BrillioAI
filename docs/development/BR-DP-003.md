@@ -104,7 +104,7 @@ not a separate application or product.
 - [ ] TG-06 Excel population engine
   - [x] TG-06.1 Population contracts and execution policies
   - [x] TG-06.2 Statistical equivalence and approval resolution
-  - [ ] TG-06.3 Fingerprint-bound execution authorization
+  - [x] TG-06.3 Fingerprint-bound execution authorization
   - [ ] TG-06.4 Population planning and dry-run preview
   - [ ] TG-06.5 Controlled numerical cell population
   - [ ] TG-06.6 Existing values and formula protection
